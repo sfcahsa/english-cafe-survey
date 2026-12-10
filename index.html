@@ -58,6 +58,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .nm h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:24px}
 .nm input{width:100%;min-height:64px;font:22px Almarai,sans-serif;text-align:center;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
 .nm input:focus{border-color:var(--g)}
+.nm h2{margin-bottom:18px}
+.flb{display:block;text-align:start;font-weight:800;margin:14px 4px 6px;font-size:16px}
+.phh{text-align:start;color:var(--mut);font-size:14px;margin:6px 4px 0}
+.lgb{border-radius:26px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(160deg,#0E8A4E,#0A5C36);box-shadow:0 10px 0 rgba(0,0,0,.12);transition:transform .15s}
+.lgb.en{background:linear-gradient(160deg,#1A7CB0,#12577D)}
+.lgb b{font-family:Zain,Almarai,sans-serif;font-size:clamp(40px,6vw,60px);font-weight:900;line-height:1}
+.lgb small{font-size:16px;opacity:.95}
+.lgb:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+@media(max-width:600px){.lgb{min-height:130px}}
 .nav{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 /* question */
 .qwrap{flex:1;display:grid;place-items:center;padding:20px max(5vw,16px)}
@@ -120,6 +129,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .cmts .en,.qe .en{direction:ltr;text-align:left}
 .msg{font-size:15px;color:var(--mut);min-height:22px}
 .empty{color:var(--mut);padding:10px 0}
+.qe2{padding:12px 0;border-bottom:1px solid var(--line)}
+.qh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.qh select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Almarai,sans-serif;padding:0 10px}.qh .ops{margin-inline-start:auto;display:flex;gap:4px}
+.qh .n{font-family:Zain,sans-serif;font-size:26px;color:var(--o);min-width:1.4em;text-align:center}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.qg b{font-size:13px;color:var(--mut)}
+.qg input,.qg textarea{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Almarai,sans-serif;padding:8px 12px;width:100%;resize:vertical}
+@media(max-width:700px){.qg{grid-template-columns:1fr}.qg b{display:none}}
 .qe{display:grid;grid-template-columns:2.4em minmax(0,11em) minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
 .qe .n{font-family:Zain,sans-serif;font-size:26px;color:var(--o);text-align:center;line-height:46px}
 .qe textarea{padding:10px 12px;min-height:46px;resize:vertical;width:100%}
@@ -142,16 +157,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </head>
 <body>
 
-<!-- WELCOME -->
-<section class="scr on" id="welcome">
+<!-- LANGUAGE -->
+<section class="scr on" id="langScr">
  <div class="top"><img class="logo" alt="جمعية أصدقاء السعودية" src="logo.png"><span class="badge">English Café · إنجليش كافيه</span></div>
  <div class="wel"><div class="in">
-  <div class="ev" id="evName">جاري التحميل…</div>
-  <h1>شاركنا رأيك في اللقاء</h1>
-  <p>Tell us about today's session · اختر من أنت للبدء</p>
+  <div class="ev" id="evNameL">…</div>
+  <h1>اختر اللغة <span style="color:var(--o)">·</span> <span dir="ltr">Choose your language</span></h1>
+  <p>&nbsp;</p>
   <div class="who">
-   <button class="st" id="goStudent" disabled><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v14c8 7 24 7 32 0V30"/><path d="M60 24v14"/></svg>أنا طالب / طالبة<small id="stCount">أسئلة سريعة</small></button>
-   <button class="hs" id="goHost" disabled><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><path d="M6 32h52M32 6c9 8 9 44 0 52M32 6c-9 8-9 44 0 52"/></svg>I'm the guest host<small id="hsCount" dir="ltr">Quick questions</small></button>
+   <button class="lgb" id="goAr" lang="ar"><b>العربية</b><small>أكمل التقييم بالعربية</small></button>
+   <button class="lgb en" id="goEn" lang="en" dir="ltr"><b>English</b><small>Continue in English</small></button>
+  </div>
+ </div></div>
+ <div class="band"></div>
+</section>
+
+<!-- WELCOME -->
+<section class="scr" id="welcome">
+ <div class="top"><img class="logo" alt="جمعية أصدقاء السعودية" src="logo.png"><button class="btn alt sm" id="chLang"></button></div>
+ <div class="wel"><div class="in" id="welIn">
+  <div class="ev" id="evName">…</div>
+  <h1 id="welT"></h1>
+  <p id="welP"></p>
+  <div class="who">
+   <button class="st" id="goStudent" disabled><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v14c8 7 24 7 32 0V30"/><path d="M60 24v14"/></svg><span id="stLbl"></span><small id="stCount"></small></button>
+   <button class="hs" id="goHost" disabled><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><path d="M6 32h52M32 6c9 8 9 44 0 52M32 6c-9 8-9 44 0 52"/></svg><span id="hsLbl"></span><small id="hsCount"></small></button>
   </div>
  </div></div>
  <div class="band"></div>
@@ -162,7 +192,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="top"><img class="logo" alt="" src="logo.png"><span class="badge" id="nmRole"></span></div>
  <div class="nm"><div class="in" id="nmIn">
   <h2 id="nmT"></h2>
-  <input id="nmName" autocomplete="off" maxlength="60">
+  <label class="flb" for="nmName" id="nmL"></label>
+  <input id="nmName" autocomplete="name" maxlength="60">
+  <label class="flb" for="nmPhone" id="phL"></label>
+  <input id="nmPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr">
+  <div class="phh" id="phH"></div>
   <div class="nav"><button class="btn alt" id="nmBack"></button><button class="btn" id="nmGo" disabled></button></div>
  </div></div>
  <div class="band"></div>
@@ -284,11 +318,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 {
 const CFG=window.SURVEY_CONFIG||{};
 const COLORS=['#d9534f','#e8663d','#EE7F1A','#E39A12','#c9b412','#8DC63F','#4fb85a','#16a35a','#00974B','#0A5C36'];
-const UI={
- student:{dir:'rtl',role:'طالب / طالبة',ask:'اكتب اسمك',ph:'الاسم',start:'ابدأ التقييم',cancel:'إلغاء',next:'التالي',back:'رجوع',send:'إرسال',low:'1 = أبدًا',high:'10 = كثيرًا جدًا',
+const L={
+ ar:{dir:'rtl',welT:'شاركنا رأيك في اللقاء',welP:'اختر من أنت للبدء',st:'أنا طالب / طالبة',hs:'أنا الضيف المستضيف',cnt:n=>n+' أسئلة سريعة',closed:'التقييم غير مفتوح حاليًا',other:'English',
+  role:{student:'طالب / طالبة',host:'الضيف المستضيف'},ask:'بياناتك',name:'الاسم الكامل',phone:'رقم الجوال',phH:'إذا لم يكن الرقم سعوديًا فأضف مفتاح الدولة (مثل ‎+44)',
+  start:'ابدأ التقييم',cancel:'رجوع',next:'التالي',back:'رجوع',send:'إرسال',skip:'تخطَّ',low:'أبدًا',high:'كثيرًا جدًا',textPh:'اكتب إجابتك هنا…',
   ty:['شكرًا لك!','تم إرسال تقييمك بنجاح. يمكنك إغلاق الصفحة.'],again:'إرسال تقييم آخر',err:'تعذّر الإرسال. تأكد من الاتصال ثم اضغط «إرسال» مرة أخرى.'},
- host:{dir:'ltr',role:'Guest host',ask:'Please write your name',ph:'Your name',start:'Start',cancel:'Cancel',next:'Next',back:'Back',send:'Submit',low:'1 = not at all',high:'10 = extremely',
-  ty:['Thank you!','Your feedback has been sent. We loved having you!'],again:'Send another response',err:'Could not send. Check your connection and press Submit again.'}};
+ en:{dir:'ltr',welT:'Tell us about today\'s session',welP:'Choose who you are to start',st:'I\'m a student',hs:'I\'m the guest host',cnt:n=>n+' quick questions',closed:'The survey is not open right now',other:'العربية',
+  role:{student:'Student',host:'Guest host'},ask:'Your details',name:'Full name',phone:'Mobile number',phH:'Include the country code if it is not a Saudi number (e.g. +44)',
+  start:'Start',cancel:'Back',next:'Next',back:'Back',send:'Submit',skip:'Skip',low:'Not at all',high:'Extremely',textPh:'Write your answer here…',
+  ty:['Thank you!','Your feedback has been sent. You can close this page.'],again:'Send another response',err:'Could not send. Check your connection and press Submit again.'}};
+let lang='ar';
+const tr=(q,f)=>lang==='en'?(q[f+'_en']||q[f]||''):(q[f]||q[f+'_en']||'');
 const THEMES={
  white:{n:'أبيض',bg:'#ffffff',ink:'#2f3330',mut:'#6b726d',card:'#f4f8f6',line:'#e2e9e5',h:'#0A5C36',h2:'#00974B'},
  sky:{n:'سماوي',bg:'#E4F4FC',ink:'#1d3340',mut:'#557080',card:'#ffffff',line:'#cbe4f1',h:'#1279A8',h2:'#1279A8'},
@@ -312,10 +352,10 @@ async function api(path,opt={}){
 const rpc=(fn,args)=>api('rpc/'+fn,{method:'POST',body:JSON.stringify(args)});
 
 /* ---------- state ---------- */
-let questions=[],settings={},curEvent=null,role=null,step=0,ans={},notes={},who='',theme=null;
+let questions=[],settings={},curEvent=null,role=null,step=0,ans={},notes={},who='',phone='',theme=null;
 let pin=SS.get('ec_pin'),adm={events:[],responses:[]},draftQ=null,pollT=null;
 const qs=r=>questions.filter(q=>q.role===r).sort((a,b)=>a.position-b.position);
-const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('staffBtn').hidden=id!=='welcome';window.scrollTo(0,0)};
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('staffBtn').hidden=!['langScr','welcome'].includes(id);window.scrollTo(0,0)};
 const setSave=t=>{const e=$('saveSt');e.hidden=!t;e.textContent=t||''};
 
 function applyTheme(k){const t=THEMES[k]||THEMES.white;const r=document.documentElement;theme=THEMES[k]?k:'white';
@@ -324,68 +364,87 @@ function applyTheme(k){const t=THEMES[k]||THEMES.white;const r=document.document
 applyTheme(LS.get('ec_theme','white'));
 
 /* ---------- public load ---------- */
+const evText=()=>curEvent?curEvent.name+(curEvent.date?' · '+curEvent.date:''):L[lang].closed;
 async function loadPublic(){
- if(!CFG.url||CFG.url.includes('HERE')){$('evName').textContent='الاستبيان غير مُعدّ بعد';return}
+ if(!CFG.url||CFG.url.includes('HERE')){$('evNameL').textContent='الاستبيان غير مُعدّ بعد';return}
  try{
-  const [q,s]=await Promise.all([api('questions?select=id,role,short,text,comment_prompt,position&order=position'),api('settings?select=key,value')]);
+  const [q,s]=await Promise.all([api('questions?select=*&order=position'),api('settings?select=key,value')]);
   questions=q||[];settings=Object.fromEntries((s||[]).map(x=>[x.key,x.value]));
   if(settings.theme){applyTheme(settings.theme);LS.set('ec_theme',settings.theme)}
   curEvent=null;
   if(settings.current_event){const e=await api('events?select=id,name,date&id=eq.'+encodeURIComponent(settings.current_event));curEvent=e&&e[0]||null}
- }catch(e){$('evName').textContent='تعذّر الاتصال · حاول تحديث الصفحة';return}
+ }catch(e){$('evNameL').textContent='تعذّر الاتصال · Could not connect';return}
+ $('evNameL').textContent=curEvent?evText():'التقييم غير مفتوح حاليًا · The survey is not open right now';
  renderWelcome();
 }
+function setLang(l){lang=l;SS.set('ec_lang',l);renderWelcome();show('welcome')}
 function renderWelcome(){
- $('evName').textContent=curEvent?curEvent.name+(curEvent.date?' · '+curEvent.date:''):'التقييم غير مفتوح حاليًا';
+ const T=L[lang];$('welIn').dir=T.dir;$('welIn').lang=lang;
+ $('evName').textContent=evText();$('welT').textContent=T.welT;$('welP').textContent=T.welP;$('chLang').textContent=T.other;
+ $('stLbl').textContent=T.st;$('hsLbl').textContent=T.hs;
  const ns=qs('student').length,nh=qs('host').length;
- $('stCount').textContent=ns+' أسئلة سريعة';$('hsCount').textContent=nh+' quick questions';
+ $('stCount').textContent=T.cnt(ns);$('hsCount').textContent=T.cnt(nh);
  $('goStudent').disabled=!curEvent||!ns;$('goHost').disabled=!curEvent||!nh;
 }
+$('goAr').addEventListener('click',()=>setLang('ar'));
+$('goEn').addEventListener('click',()=>setLang('en'));
+$('chLang').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
 
 /* ---------- respondent flow ---------- */
-function start(r){role=r;step=0;ans={};notes={};who='';$('qErr').textContent='';const S=UI[r];
- $('nmIn').dir=S.dir;$('nmRole').textContent=S.role;$('nmT').textContent=S.ask;$('nmName').value='';$('nmName').placeholder=S.ph;$('nmName').dir=S.dir;
- $('nmBack').textContent=S.cancel;$('nmGo').textContent=S.start;$('nmGo').disabled=true;show('nameScr');setTimeout(()=>$('nmName').focus(),60)}
-$('nmName').addEventListener('input',()=>{$('nmGo').disabled=!$('nmName').value.trim()});
+function start(r){role=r;step=0;ans={};notes={};$('qErr').textContent='';const T=L[lang];
+ $('nmIn').dir=T.dir;$('nmIn').lang=lang;$('nmRole').textContent=T.role[r];$('nmT').textContent=T.ask;
+ $('nmL').textContent=T.name;$('phL').textContent=T.phone;$('phH').textContent=T.phH;$('nmName').dir=T.dir;
+ $('nmName').value=who;$('nmPhone').value=phone;$('nmBack').textContent=T.cancel;$('nmGo').textContent=T.start;chkName();show('nameScr');setTimeout(()=>$('nmName').focus(),60)}
+const phoneOk=v=>(v.match(/\d/g)||[]).length>=7;
+function chkName(){$('nmGo').disabled=!$('nmName').value.trim()||!phoneOk($('nmPhone').value)}
+$('nmName').addEventListener('input',chkName);$('nmPhone').addEventListener('input',chkName);
 $('nmBack').addEventListener('click',()=>show('welcome'));
-const goQuiz=()=>{who=$('nmName').value.trim();if(!who)return;render();show('quiz')};
-$('nmGo').addEventListener('click',goQuiz);$('nmName').addEventListener('keydown',e=>{if(e.key==='Enter')goQuiz()});
+const goQuiz=()=>{if($('nmGo').disabled)return;who=$('nmName').value.trim();phone=$('nmPhone').value.trim();render();show('quiz')};
+$('nmGo').addEventListener('click',goQuiz);$('nmPhone').addEventListener('keydown',e=>{if(e.key==='Enter')goQuiz()});
+$('nmName').addEventListener('keydown',e=>{if(e.key==='Enter')$('nmPhone').focus()});
 function render(){
- const S=UI[role],list=qs(role),it=list[step],last=step===list.length-1;
- $('qin').dir=S.dir;$('qRole').textContent=S.role;
+ const T=L[lang],list=qs(role),it=list[step],last=step===list.length-1,isText=it.kind==='text';
+ $('qin').dir=T.dir;$('qin').lang=lang;$('qRole').textContent=T.role[role];
  $('dots').innerHTML=list.map((_,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('');
- $('qk').textContent=it.short||'';$('qt').textContent=it.text;
- $('scale').innerHTML=COLORS.map((c,i)=>`<button style="--c:${c}" data-v="${i+1}" class="${ans[it.id]===i+1?'sel':''}" aria-label="${i+1}">${i+1}</button>`).join('');
- $('ends').innerHTML=`<span>${esc(S.low)}</span><span>${esc(S.high)}</span>`;
- const cm=$('cm');cm.hidden=!it.comment_prompt;cm.placeholder=it.comment_prompt||'';cm.dir=S.dir;cm.value=notes[it.id]||'';
- $('back').textContent=S.back;$('next').textContent=last?S.send:S.next;$('next').disabled=!ans[it.id];
+ $('qk').textContent=tr(it,'short');$('qt').textContent=tr(it,'text');
+ $('scale').hidden=$('ends').hidden=isText;
+ if(!isText){
+  $('scale').innerHTML=COLORS.map((c,i)=>`<button style="--c:${c}" data-v="${i+1}" class="${ans[it.id]===i+1?'sel':''}" aria-label="${i+1}">${i+1}</button>`).join('');
+  $('ends').innerHTML=`<span>1 = ${esc(tr(it,'low')||T.low)}</span><span>10 = ${esc(tr(it,'high')||T.high)}</span>`;
+ }
+ const prompt=isText?T.textPh:tr(it,'comment_prompt');
+ const cm=$('cm');cm.hidden=!prompt;cm.placeholder=prompt||'';cm.dir=T.dir;cm.value=notes[it.id]||'';
+ $('back').textContent=T.back;
+ $('next').textContent=last?T.send:(isText&&!(notes[it.id]||'').trim()?T.skip:T.next);
+ $('next').disabled=!isText&&!ans[it.id];
 }
 $('scale').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=qs(role)[step];ans[it.id]=+b.dataset.v;render()});
-$('cm').addEventListener('input',()=>{const it=qs(role)[step];notes[it.id]=$('cm').value});
+$('cm').addEventListener('input',()=>{const list=qs(role),it=list[step];notes[it.id]=$('cm').value;
+ if(it.kind==='text'&&step<list.length-1)$('next').textContent=$('cm').value.trim()?L[lang].next:L[lang].skip});
 $('back').addEventListener('click',()=>{if(step){step--;render()}else show('nameScr')});
 $('next').addEventListener('click',()=>{const list=qs(role);if(step<list.length-1){step++;render();return}submit()});
 $('goStudent').addEventListener('click',()=>start('student'));
 $('goHost').addEventListener('click',()=>start('host'));
-$('again').addEventListener('click',()=>show('welcome'));
+$('again').addEventListener('click',()=>{who='';phone='';show('langScr')});
 
 async function submit(){
  const comments={};for(const[k,v]of Object.entries(notes)){if(v&&v.trim())comments[k]=v.trim()}
- const doc={event_id:curEvent.id,role,name:who,answers:ans,comments};
+ const doc={event_id:curEvent.id,role,name:who,phone,lang,answers:ans,comments};
  const btn=$('next');btn.disabled=true;$('qErr').textContent='';
  try{await api('responses',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(doc)})}
- catch(e){btn.disabled=false;$('qErr').textContent=UI[role].err;return}
- const S=UI[role];$('tyT').textContent=S.ty[0];$('tyP').textContent=S.ty[1];$('again').textContent=S.again;$('thanks').dir=S.dir;show('thanks');
+ catch(e){btn.disabled=false;$('qErr').textContent=L[lang].err;return}
+ const T=L[lang];$('tyT').textContent=T.ty[0];$('tyP').textContent=T.ty[1];$('again').textContent=T.again;$('thanks').dir=T.dir;show('thanks');
 }
 
 /* ---------- staff ---------- */
 $('staffBtn').addEventListener('click',()=>{if(pin){openAdmin();return}$('pinIn').value='';$('pinErr').textContent='';show('pin');setTimeout(()=>$('pinIn').focus(),50)});
-$('pinBack').addEventListener('click',()=>show('welcome'));
+$('pinBack').addEventListener('click',()=>show('langScr'));
 async function tryPin(){const p=$('pinIn').value.trim();if(!p)return;$('pinErr').textContent='';
  try{const ok=await rpc('admin_check',{p_pin:p});if(!ok){$('pinErr').textContent='الرمز غير صحيح';return}pin=p;SS.set('ec_pin',p);openAdmin()}
  catch(e){$('pinErr').textContent=/too many/.test(e.message)?'محاولات كثيرة خاطئة. انتظر 15 دقيقة ثم حاول مجددًا.':'تعذّر الاتصال، حاول مرة أخرى'}}
 $('pinGo').addEventListener('click',tryPin);$('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
-$('logout').addEventListener('click',()=>{pin=null;SS.set('ec_pin',null);stopPoll();show('welcome')});
-$('toKiosk').addEventListener('click',()=>{stopPoll();loadPublic();show('welcome')});
+$('logout').addEventListener('click',()=>{pin=null;SS.set('ec_pin',null);stopPoll();show('langScr')});
+$('toKiosk').addEventListener('click',()=>{stopPoll();loadPublic();show('langScr')});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
 $('fDate').value=today();
 
@@ -403,8 +462,10 @@ function evRs(){return(adm.responses||[]).filter(r=>r.event_id===curId())}
 function stats(){
  const rs=evRs(),st=rs.filter(r=>r.role==='student'),hs=rs.filter(r=>r.role==='host');
  const avg=(arr,id)=>{const v=arr.map(x=>x.answers&&x.answers[id]).filter(n=>typeof n==='number');return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
- const cm=[];for(const r of rs)for(const[qid,t]of Object.entries(r.comments||{})){if(t)cm.push({role:r.role,n:r.name,t,q:(questions.find(q=>q.id===qid)||{}).short||''})}
- return{rs,st,hs,S:qs('student').map(q=>({s:q.short||q.text,v:avg(st,q.id)})),H:qs('host').map(q=>({s:q.short||q.text,v:avg(hs,q.id)})),cm};
+ const lbl=q=>q?(q.short||q.short_en||q.text):'';
+ const cm=[];for(const r of rs)for(const[qid,t]of Object.entries(r.comments||{})){if(t)cm.push({role:r.role,n:r.name,t,en:r.lang==='en',q:lbl(questions.find(q=>q.id===qid))})}
+ const sc=r=>qs(r).filter(q=>q.kind!=='text');
+ return{rs,st,hs,S:sc('student').map(q=>({s:lbl(q),v:avg(st,q.id)})),H:sc('host').map(q=>({s:lbl(q),v:avg(hs,q.id)})),cm};
 }
 const f1=v=>v==null?'—':v.toFixed(1);
 const colorFor=v=>v==null?'#ccc':COLORS[Math.max(0,Math.min(9,Math.round(v)-1))];
@@ -418,7 +479,7 @@ function renderAdmin(fromPoll){
  $('barS').innerHTML=x.st.length?rows(x.S):'<div class="empty">لا توجد تقييمات طلاب لهذه الفعالية بعد.</div>';
  $('barH').innerHTML=x.hs.length?rows(x.H):'<div class="empty">لا توجد تقييمات هوستات لهذه الفعالية بعد.</div>';
  $('names').innerHTML=x.rs.length?`<p><b>الطلاب (${x.st.length}):</b> ${x.st.map(r=>esc(r.name||'—')).join('، ')||'—'}</p><p><b>الهوستات (${x.hs.length}):</b> ${x.hs.map(r=>esc(r.name||'—')).join('، ')||'—'}</p>`:'<div class="empty">لا يوجد مشاركون بعد.</div>';
- $('cmts').innerHTML=x.cm.length?x.cm.map(c=>`<p class="${c.role==='host'?'en':''}"><b>${esc(c.n||'—')}</b>${c.q?' <span style="color:var(--mut)">('+esc(c.q)+')</span>':''}: ${esc(c.t)}</p>`).join(''):'<div class="empty">لا توجد ملاحظات بعد.</div>';
+ $('cmts').innerHTML=x.cm.length?x.cm.map(c=>`<p class="${c.en?'en':''}"><b>${esc(c.n||'—')}</b>${c.q?' <span style="color:var(--mut)">('+esc(c.q)+')</span>':''}: ${esc(c.t)}</p>`).join(''):'<div class="empty">لا توجد ملاحظات بعد.</div>';
  renderAll();
  if(!fromPoll||!draftQ)renderQE();
  if($('qr').classList.contains('on'))$('qrCnt').textContent=x.rs.length;
@@ -426,7 +487,7 @@ function renderAdmin(fromPoll){
 function renderAll(){
  const rs=[...evRs()].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
  if(!rs.length){$('allRs').innerHTML='<div class="empty">لا توجد ردود بعد.</div>';return}
- $('allRs').innerHTML=`<table class="rt"><thead><tr><th>الوقت</th><th>الاسم</th><th>النوع</th><th>متوسط</th><th></th></tr></thead><tbody>${rs.map(r=>{const v=Object.values(r.answers||{}).filter(n=>typeof n==='number');const a=v.length?v.reduce((p,c)=>p+c,0)/v.length:null;const t=new Date(r.created_at);return `<tr><td>${esc(t.toLocaleString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}))}</td><td>${esc(r.name)}</td><td>${r.role==='host'?'هوست':'طالب'}</td><td class="num">${f1(a)}</td><td><button class="ic del" data-del="${esc(r.id)}" aria-label="حذف">✕</button></td></tr>`}).join('')}</tbody></table>`;
+ $('allRs').innerHTML=`<table class="rt"><thead><tr><th>الوقت</th><th>الاسم</th><th>الجوال</th><th>النوع</th><th>اللغة</th><th>متوسط</th><th></th></tr></thead><tbody>${rs.map(r=>{const v=Object.values(r.answers||{}).filter(n=>typeof n==='number');const a=v.length?v.reduce((p,c)=>p+c,0)/v.length:null;const t=new Date(r.created_at);return `<tr><td>${esc(t.toLocaleString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}))}</td><td>${esc(r.name)}</td><td dir="ltr">${esc(r.phone||'—')}</td><td>${r.role==='host'?'هوست':'طالب'}</td><td>${r.lang==='en'?'EN':'ع'}</td><td class="num">${f1(a)}</td><td><button class="ic del" data-del="${esc(r.id)}" aria-label="حذف">✕</button></td></tr>`}).join('')}</tbody></table>`;
 }
 $('allRs').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='حذف؟';b.style.width='auto';b.style.padding='0 10px';return}
@@ -448,29 +509,27 @@ $('addEv').addEventListener('click',async()=>{
 /* ---------- question editor ---------- */
 function getDraft(){if(!draftQ)draftQ=questions.map(q=>({...q}));return draftQ}
 function renderQE(){
- const d=getDraft();
+ const d=getDraft(),F=(q,f,ph,en,ta)=>ta?`<textarea data-f="${f}" rows="2" ${en?'dir="ltr"':''} placeholder="${ph}" aria-label="${ph}">${esc(q[f]||'')}</textarea>`:`<input data-f="${f}" value="${esc(q[f]||'')}" ${en?'dir="ltr"':''} placeholder="${ph}" aria-label="${ph}">`;
  for(const[r,el]of[['student','qeS'],['host','qeH']]){
   const list=d.filter(q=>q.role===r).sort((a,b)=>a.position-b.position);
-  const en=r==='host'?'en':'';
-  $(el).innerHTML=list.length?list.map((q,i)=>`<div class="qe" data-id="${esc(q.id)}">
-   <div class="n">${i+1}</div>
-   <input class="${en}" data-f="short" value="${esc(q.short)}" placeholder="${r==='host'?'Short label':'عنوان قصير'}" aria-label="عنوان قصير">
-   <textarea class="${en}" data-f="text" rows="2" placeholder="${r==='host'?'Question':'نص السؤال'}" aria-label="نص السؤال">${esc(q.text)}</textarea>
-   <div class="ops"><button class="ic" data-op="up" aria-label="أعلى" ${i?'':'disabled'}>↑</button><button class="ic" data-op="down" aria-label="أسفل" ${i<list.length-1?'':'disabled'}>↓</button><button class="ic del" data-op="del" aria-label="حذف">✕</button></div>
-   <label class="cmt"><input type="checkbox" data-f="hasc" ${q.comment_prompt?'checked':''}> مربع ملاحظات <input type="text" class="${en}" data-f="comment_prompt" value="${esc(q.comment_prompt||'')}" ${q.comment_prompt?'':'hidden'} placeholder="${r==='host'?'Comments (optional)':'ملاحظاتك (اختياري)'}"></label>
-  </div>`).join(''):'<div class="empty">لا توجد أسئلة. أضف سؤالًا واحدًا على الأقل.</div>';
+  $(el).innerHTML=list.length?list.map((q,i)=>{const sc=q.kind!=='text';return `<div class="qe2" data-id="${esc(q.id)}">
+   <div class="qh"><span class="n">${i+1}</span><select data-f="kind" aria-label="نوع السؤال"><option value="scale" ${sc?'selected':''}>تقييم من 1 إلى 10</option><option value="text" ${sc?'':'selected'}>إجابة مكتوبة (اختياري)</option></select>
+    <span class="ops"><button class="ic" data-op="up" aria-label="أعلى" ${i?'':'disabled'}>↑</button><button class="ic" data-op="down" aria-label="أسفل" ${i<list.length-1?'':'disabled'}>↓</button><button class="ic del" data-op="del" aria-label="حذف">✕</button></span></div>
+   <div class="qg"><b>العربية</b><b dir="ltr">English</b>
+    ${F(q,'short','عنوان قصير')}${F(q,'short_en','Short label',1)}
+    ${F(q,'text','نص السؤال',0,1)}${F(q,'text_en','Question',1,1)}
+    ${sc?`${F(q,'low','وصف 1 (مثل: أبدًا)')}${F(q,'low_en','Label for 1 (e.g. Not at all)',1)}${F(q,'high','وصف 10 (مثل: كثيرًا جدًا)')}${F(q,'high_en','Label for 10 (e.g. Extremely)',1)}${F(q,'comment_prompt','مربع ملاحظات تحت السؤال (اتركه فارغًا لإخفائه)')}${F(q,'comment_prompt_en','Comment box under the question (leave empty to hide)',1)}`:''}
+   </div></div>`}).join(''):'<div class="empty">لا توجد أسئلة. أضف سؤالًا واحدًا على الأقل.</div>';
  }
 }
 const qById=id=>getDraft().find(q=>q.id===id);
 function reindex(r){getDraft().filter(q=>q.role===r).sort((a,b)=>a.position-b.position).forEach((q,i)=>q.position=i)}
-$('pQ').addEventListener('input',e=>{const row=e.target.closest('.qe');if(!row)return;const q=qById(row.dataset.id),f=e.target.dataset.f;
- if(f==='short'||f==='text'||f==='comment_prompt')q[f]=e.target.value;
- if(f==='hasc'){const inp=row.querySelector('[data-f=comment_prompt]');inp.hidden=!e.target.checked;q.comment_prompt=e.target.checked?(inp.value||(q.role==='host'?'Your comments and suggestions (optional)':'ملاحظاتك واقتراحاتك (اختياري)')):null;inp.value=q.comment_prompt||''}
- $('qMsg').textContent='تعديلات غير محفوظة';});
+$('pQ').addEventListener('input',e=>{const row=e.target.closest('.qe2');if(!row)return;const q=qById(row.dataset.id),f=e.target.dataset.f;if(!f)return;
+ q[f]=e.target.value;if(f==='kind')renderQE();$('qMsg').textContent='تعديلات غير محفوظة';});
 $('pQ').addEventListener('click',e=>{
  const add=e.target.closest('[data-add]');
- if(add){const r=add.dataset.add,d=getDraft();d.push({id:'new-'+Math.random().toString(36).slice(2),role:r,short:'',text:'',comment_prompt:null,position:d.filter(q=>q.role===r).length});renderQE();$('qMsg').textContent='تعديلات غير محفوظة';const rows=$(r==='host'?'qeH':'qeS').querySelectorAll('.qe');rows[rows.length-1]?.querySelector('textarea').focus();return}
- const b=e.target.closest('[data-op]');if(!b)return;const row=b.closest('.qe'),q=qById(row.dataset.id),list=getDraft().filter(x=>x.role===q.role).sort((a,c)=>a.position-c.position),i=list.indexOf(q);
+ if(add){const r=add.dataset.add,d=getDraft();d.push({id:'new-'+Math.random().toString(36).slice(2),role:r,kind:'scale',short:'',short_en:'',text:'',text_en:'',position:d.filter(q=>q.role===r).length});renderQE();$('qMsg').textContent='تعديلات غير محفوظة';const rows=$(r==='host'?'qeH':'qeS').querySelectorAll('.qe2');rows[rows.length-1]?.querySelector('textarea').focus();return}
+ const b=e.target.closest('[data-op]');if(!b)return;const row=b.closest('.qe2'),q=qById(row.dataset.id),list=getDraft().filter(x=>x.role===q.role).sort((a,c)=>a.position-c.position),i=list.indexOf(q);
  if(b.dataset.op==='del'){draftQ=getDraft().filter(x=>x!==q);reindex(q.role)}
  else{const j=b.dataset.op==='up'?i-1:i+1;if(j<0||j>=list.length)return;const p=list[j].position;list[j].position=q.position;q.position=p}
  renderQE();$('qMsg').textContent='تعديلات غير محفوظة';
@@ -478,10 +537,11 @@ $('pQ').addEventListener('click',e=>{
 $('resetQ').addEventListener('click',()=>{draftQ=null;renderQE();$('qMsg').textContent=''});
 $('saveQ').addEventListener('click',async()=>{
  const d=getDraft();
- if(d.some(q=>!q.text.trim())){$('qMsg').textContent='يوجد سؤال بدون نص. اكتب النص أو احذف السؤال.';return}
+ if(d.some(q=>!(q.text||'').trim()&&!(q.text_en||'').trim())){$('qMsg').textContent='يوجد سؤال بدون نص. اكتب النص أو احذف السؤال.';return}
  if(!d.some(q=>q.role==='student')||!d.some(q=>q.role==='host')){$('qMsg').textContent='يجب أن يبقى سؤال واحد على الأقل لكل فئة.';return}
  reindex('student');reindex('host');
- const payload=d.map(q=>({id:q.id.startsWith('new-')?null:q.id,role:q.role,short:q.short.trim(),text:q.text.trim(),comment_prompt:q.comment_prompt&&q.comment_prompt.trim()||null,position:q.position}));
+ const t=v=>(v||'').trim();
+ const payload=d.map(q=>({id:q.id.startsWith('new-')?null:q.id,role:q.role,kind:q.kind||'scale',position:q.position,short:t(q.short),short_en:t(q.short_en),text:t(q.text),text_en:t(q.text_en),low:t(q.low),high:t(q.high),low_en:t(q.low_en),high_en:t(q.high_en),comment_prompt:t(q.comment_prompt),comment_prompt_en:t(q.comment_prompt_en)}));
  $('saveQ').disabled=true;$('qMsg').textContent='جاري الحفظ…';
  try{await rpc('admin_save_questions',{p_pin:pin,p_questions:payload});draftQ=null;await refreshAdmin();renderAdmin(true);renderQE();$('qMsg').textContent='تم الحفظ. تظهر الأسئلة الجديدة لكل من يفتح الرابط الآن.'}
  catch(err){$('qMsg').textContent='تعذّر الحفظ: '+err.message}
@@ -497,7 +557,7 @@ $('setPin').addEventListener('click',async()=>{const n=$('newPin').value.trim();
 /* ---------- QR ---------- */
 $('showQr').addEventListener('click',()=>{
  const url=surveyUrl(),e=(adm.events||[]).find(z=>z.id===curId());
- $('qrEv').textContent=e?e.name:'⚠ لم تُفتح أي فعالية للتقييم';$('qrUrl').textContent=url;$('qrCnt').textContent=evRs().length;
+ $('qrEv').textContent=e?e.name+(e.date?' · '+e.date:''):'⚠ لم تُفتح أي فعالية للتقييم';$('qrUrl').textContent=url;$('qrCnt').textContent=evRs().length;
  if(window.qrcode){const q=qrcode(0,'M');q.addData(url);q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}
  else $('qrBox').textContent='تعذّر تحميل مولّد QR';
  show('qr');
@@ -509,8 +569,8 @@ function curEv(){return(adm.events||[]).find(z=>z.id===curId())}
 $('csv').addEventListener('click',()=>{
  const e=curEv();if(!e){$('pdfMsg').textContent='اختر فعالية أولًا';return}
  const cols=[...qs('student'),...qs('host')];const cell=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
- const head=['time','role','name',...cols.map(q=>(q.role==='host'?'[host] ':'[student] ')+(q.short||q.text)),'comments'];
- const lines=evRs().map(r=>[new Date(r.created_at).toLocaleString(),r.role,r.name,...cols.map(q=>r.answers?.[q.id]??''),Object.values(r.comments||{}).join(' | ')].map(cell).join(','));
+ const head=['time','role','language','name','mobile',...cols.map(q=>(q.role==='host'?'[host] ':'[student] ')+(q.short_en||q.short||q.text))];
+ const lines=evRs().map(r=>[new Date(r.created_at).toLocaleString(),r.role,r.lang||'',r.name,r.phone||'',...cols.map(q=>{const v=r.answers?.[q.id],c=r.comments?.[q.id];return [v,c].filter(x=>x!=null&&x!=='').join(' — ')})].map(cell).join(','));
  const blob=new Blob(['﻿'+[head.map(cell).join(','),...lines].join('\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='English Cafe '+(e.date||today())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 });
