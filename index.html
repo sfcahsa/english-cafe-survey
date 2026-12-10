@@ -62,6 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .flb{display:block;text-align:start;font-weight:800;margin:14px 4px 6px;font-size:16px}
 .phh{text-align:start;color:var(--mut);font-size:14px;margin:6px 4px 0}
 .lgb{border-radius:26px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(160deg,#0B7A45,#0A5C36);box-shadow:0 10px 0 rgba(0,0,0,.12);transition:transform .15s}
+.lgb:disabled{opacity:.35;box-shadow:none}
 .lgb.en{background:linear-gradient(160deg,#1A7CB0,#12577D)}
 .lgb b{font-family:Zain,Almarai,sans-serif;font-size:clamp(40px,6vw,60px);font-weight:900;line-height:1}
 .lgb small{font-size:16px;opacity:.95}
@@ -100,10 +101,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .qrw .evn{display:inline-block;margin-top:22px;background:#f4f8f6;border-radius:30px;padding:8px 20px;font-weight:800;color:#00974B;font-size:20px}
 .qrw .cnt{margin-top:28px;font-size:20px;color:#4b5550}
 .qrw .cnt b{font-family:Zain,sans-serif;font-size:56px;color:#00974B;vertical-align:middle;margin-inline-end:8px}
+.qrtag{display:inline-block;border-radius:30px;padding:6px 18px;font-weight:800;font-size:18px;color:#fff;background:#0A5C36;margin-bottom:14px}
+#qr.host .qrtag{background:#B95A08}#qr.host .qrbox{box-shadow:0 0 0 10px #EE7F1A,0 0 0 20px #00974B}
 .qrbox{background:#fff;border-radius:28px;padding:clamp(14px,2vw,26px);box-shadow:0 0 0 10px #00974B,0 0 0 20px #EE7F1A;aspect-ratio:1;width:min(100%,72vh);justify-self:center}
 .qrbox svg{width:100%;height:100%;display:block}
 .url{direction:ltr;text-align:center;font-size:14px;color:#6b726d;margin-top:30px;word-break:break-all}
-@media(max-width:760px){.qrw{grid-template-columns:1fr;text-align:center}.qrw .en{text-align:center}}
+@media(max-width:760px){.qrw{grid-template-columns:1fr;text-align:center;gap:18px;padding-top:10px}.qrw .en{text-align:center}.qrw h1{font-size:30px}.qrw .en{font-size:22px}.qrbox{width:min(100%,86vw)}.qrw .cnt{margin-top:12px}.qrw .cnt b{font-size:40px}.qrw .evn{margin-top:12px;font-size:16px}}
 /* admin */
 .ad{padding:24px max(4vw,16px) 90px;max-width:1240px;width:100%;margin:0 auto}
 .ad h2{font-size:clamp(32px,4vw,44px);color:var(--h,var(--dg))}
@@ -166,8 +169,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <h1>اختر اللغة</h1>
   <p class="lgsub" dir="ltr">Choose your language</p>
   <div class="who">
-   <button class="lgb" id="goAr" lang="ar"><b>العربية</b><small>أكمل التقييم بالعربية</small></button>
-   <button class="lgb en" id="goEn" lang="en" dir="ltr"><b>English</b><small>Continue in English</small></button>
+   <button class="lgb" id="goAr" lang="ar" disabled><b>العربية</b><small>أكمل التقييم بالعربية</small></button>
+   <button class="lgb en" id="goEn" lang="en" dir="ltr" disabled><b>English</b><small>Continue in English</small></button>
   </div>
  </div></div>
  <div class="band"></div>
@@ -246,8 +249,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="top"><img class="logo" alt="" src="logo.png"><button class="btn alt sm" id="qrBack">رجوع لصفحة الفريق</button></div>
  <div class="qrw">
   <div>
-   <h1>امسح الرمز وقيّم اللقاء</h1>
-   <div class="en">Scan the code to rate the session</div>
+   <div class="qrtag" id="qrTag"></div>
+   <h1 id="qrH"></h1>
+   <div class="en" id="qrHe"></div>
    <div class="evn" id="qrEv"></div>
    <div class="cnt"><b id="qrCnt">0</b>تقييم حتى الآن · responses so far</div>
   </div>
@@ -259,7 +263,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <!-- ADMIN -->
 <section class="scr" id="admin">
- <div class="top"><img class="logo" alt="" src="logo.png"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="showQr">عرض رمز QR</button><button class="btn alt sm" id="toKiosk">شاشة التقييم</button><button class="btn alt sm" id="logout">خروج</button></div></div>
+ <div class="top"><img class="logo" alt="" src="logo.png"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-qr="student">QR الطلاب</button><button class="btn sm" data-qr="host" style="background:#B95A08">QR الضيف المستضيف</button><button class="btn alt sm" id="toKiosk">شاشة التقييم</button><button class="btn alt sm" id="logout">خروج</button></div></div>
  <div class="ad">
   <h2>صفحة الفريق</h2>
   <div class="card">
@@ -329,6 +333,7 @@ const L={
   start:'Start',cancel:'Back',next:'Next',back:'Back',send:'Submit',skip:'Skip',low:'Not at all',high:'Extremely',textPh:'Write your answer here…',
   ty:['Thank you!','Your feedback has been sent. You can close this page.'],again:'Send another response',err:'Could not send. Check your connection and press Submit again.'}};
 let lang='ar';
+const FOR=new URLSearchParams(location.search).get('for')==='host'?'host':'student';
 const tr=(q,f)=>lang==='en'?(q[f+'_en']||q[f]||''):(q[f]||q[f+'_en']||'');
 const THEMES={
  white:{n:'أبيض',bg:'#ffffff',ink:'#2f3330',mut:'#6b726d',card:'#f4f8f6',line:'#e2e9e5',h:'#0A5C36',h2:'#00974B'},
@@ -376,9 +381,10 @@ async function loadPublic(){
   if(settings.current_event){const e=await api('events?select=id,name,date&id=eq.'+encodeURIComponent(settings.current_event));curEvent=e&&e[0]||null}
  }catch(e){$('evNameL').textContent='تعذّر الاتصال · Could not connect';return}
  $('evNameL').textContent=curEvent?evText():'التقييم غير مفتوح حاليًا · The survey is not open right now';
+ $('goAr').disabled=$('goEn').disabled=!curEvent||!qs(FOR).length;
  renderWelcome();
 }
-function setLang(l){lang=l;SS.set('ec_lang',l);renderWelcome();show('welcome')}
+function setLang(l){lang=l;SS.set('ec_lang',l);renderWelcome();start(FOR)}
 function renderWelcome(){
  const T=L[lang];$('welIn').dir=T.dir;$('welIn').lang=lang;
  $('evName').textContent=evText();$('welT').textContent=T.welT;$('welP').textContent=T.welP;$('chLang').textContent=T.other;
@@ -399,7 +405,7 @@ function start(r){role=r;step=0;ans={};notes={};$('qErr').textContent='';const T
 const phoneOk=v=>(v.match(/\d/g)||[]).length>=7;
 function chkName(){$('nmGo').disabled=!$('nmName').value.trim()||!phoneOk($('nmPhone').value)}
 $('nmName').addEventListener('input',chkName);$('nmPhone').addEventListener('input',chkName);
-$('nmBack').addEventListener('click',()=>show('welcome'));
+$('nmBack').addEventListener('click',()=>show('langScr'));
 const goQuiz=()=>{if($('nmGo').disabled)return;who=$('nmName').value.trim();phone=$('nmPhone').value.trim();render();show('quiz')};
 $('nmGo').addEventListener('click',goQuiz);$('nmPhone').addEventListener('keydown',e=>{if(e.key==='Enter')goQuiz()});
 $('nmName').addEventListener('keydown',e=>{if(e.key==='Enter')$('nmPhone').focus()});
@@ -483,7 +489,7 @@ function renderAdmin(fromPoll){
  $('cmts').innerHTML=x.cm.length?x.cm.map(c=>`<p class="${c.en?'en':''}"><b>${esc(c.n||'—')}</b>${c.q?' <span style="color:var(--mut)">('+esc(c.q)+')</span>':''}: ${esc(c.t)}</p>`).join(''):'<div class="empty">لا توجد ملاحظات بعد.</div>';
  renderAll();
  if(!fromPoll||!draftQ)renderQE();
- if($('qr').classList.contains('on'))$('qrCnt').textContent=x.rs.length;
+ if($('qr').classList.contains('on'))$('qrCnt').textContent=qrCount();
 }
 function renderAll(){
  const rs=[...evRs()].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
@@ -556,13 +562,19 @@ $('setPin').addEventListener('click',async()=>{const n=$('newPin').value.trim();
  catch(err){$('pinMsg').textContent='تعذّر الحفظ'}});
 
 /* ---------- QR ---------- */
-$('showQr').addEventListener('click',()=>{
- const url=surveyUrl(),e=(adm.events||[]).find(z=>z.id===curId());
- $('qrEv').textContent=e?e.name+(e.date?' · '+e.date:''):'⚠ لم تُفتح أي فعالية للتقييم';$('qrUrl').textContent=url;$('qrCnt').textContent=evRs().length;
+let qrRole='student';
+const QRT={student:{tag:'الطلاب · Students',h:'امسح الرمز وقيّم اللقاء',he:'Scan the code to rate the session'},
+ host:{tag:'الضيف المستضيف · Guest host',h:'تقييم الضيف المستضيف',he:'Guest host: scan to share your feedback'}};
+const roleUrl=r=>surveyUrl()+'?for='+r;
+function qrCount(){return evRs().filter(x=>x.role===qrRole).length}
+document.querySelectorAll('[data-qr]').forEach(b=>b.addEventListener('click',()=>{
+ qrRole=b.dataset.qr;const url=roleUrl(qrRole),e=(adm.events||[]).find(z=>z.id===curId()),T=QRT[qrRole];
+ $('qr').classList.toggle('host',qrRole==='host');$('qrTag').textContent=T.tag;$('qrH').textContent=T.h;$('qrHe').textContent=T.he;
+ $('qrEv').textContent=e?e.name+(e.date?' · '+e.date:''):'⚠ لم تُفتح أي فعالية للتقييم';$('qrUrl').textContent=url;$('qrCnt').textContent=qrCount();
  if(window.qrcode){const q=qrcode(0,'M');q.addData(url);q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}
  else $('qrBox').textContent='تعذّر تحميل مولّد QR';
  show('qr');
-});
+}));
 $('qrBack').addEventListener('click',()=>show('admin'));
 
 /* ---------- exports ---------- */
