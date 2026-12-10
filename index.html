@@ -65,6 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lgb.en{background:linear-gradient(160deg,#1A7CB0,#12577D)}
 .lgb b{font-family:Zain,Almarai,sans-serif;font-size:clamp(40px,6vw,60px);font-weight:900;line-height:1}
 .lgb small{font-size:16px;opacity:.95}
+.lgsub{font-family:Zain,Almarai,sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px)!important;color:var(--o)!important;margin:4px 0 28px!important}
 .lgb:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.12)}
 @media(max-width:600px){.lgb{min-height:130px}}
 .nav{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
@@ -162,8 +163,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="top"><img class="logo" alt="جمعية أصدقاء السعودية" src="logo.png"><span class="badge">English Café · إنجليش كافيه</span></div>
  <div class="wel"><div class="in">
   <div class="ev" id="evNameL">…</div>
-  <h1>اختر اللغة <span style="color:var(--o)">·</span> <span dir="ltr">Choose your language</span></h1>
-  <p>&nbsp;</p>
+  <h1>اختر اللغة</h1>
+  <p class="lgsub" dir="ltr">Choose your language</p>
   <div class="who">
    <button class="lgb" id="goAr" lang="ar"><b>العربية</b><small>أكمل التقييم بالعربية</small></button>
    <button class="lgb en" id="goEn" lang="en" dir="ltr"><b>English</b><small>Continue in English</small></button>
