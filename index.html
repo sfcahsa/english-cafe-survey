@@ -151,6 +151,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sw button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;min-width:84px}
 .sw i{width:52px;height:52px;border-radius:50%;border:2px solid var(--line)}
 .sw button.on i{outline:3px solid var(--o);outline-offset:3px}
+[hidden]{display:none!important}
+.vbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px}
+.seg button{min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px}
+.seg button.on{background:#0A5C36;color:#fff}
+.vnav{display:flex;gap:8px;align-items:center;margin-bottom:18px}
+.vnav .btn{flex:none}
+.vnav select{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background-color:var(--bg);color:var(--ink);font:16px Almarai,sans-serif;padding:0 12px}
+.vnav option,.fld option{color:#1d2a22;background:#fff}
+.ohd{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ohd h3{font-size:30px;margin:0 0 6px;overflow-wrap:anywhere}.ohd p{margin:0;color:var(--mut);font-size:15px}
+.oq{padding:16px 0;border-bottom:1px solid var(--line)}.oq:last-child{border:0}
+.oq h4{margin:0 0 10px;font-size:17px;line-height:1.5}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;direction:ltr;max-width:560px}
+.ten i{font-style:normal;text-align:center;border-radius:9px;padding:6px 0;background:var(--bg);border:1px solid var(--line);color:var(--mut);font-size:15px}
+.ten i.on{background:#0A5C36;border-color:#0A5C36;color:#fff;font-weight:800}
+.tends{display:flex;justify-content:space-between;direction:ltr;max-width:560px;font-size:13px;color:var(--mut);margin-top:4px}
+.otx{margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:ltr;margin:16px 0 22px;text-align:center;font-size:14px}
+.hist div{display:flex;flex-direction:column;justify-content:end;height:170px}.hist u{display:block;text-decoration:none;border-radius:8px 8px 0 0;margin:2px 0 4px;min-height:2px}
+@media(max-width:600px){.vnav{flex-wrap:wrap;justify-content:space-between}.vnav select{order:-1;flex:1 0 100%}.tabs{gap:0;justify-content:space-between}.tabs button{padding:10px 8px}}
+.nm1{font:inherit;font-weight:800;color:inherit;text-decoration:underline;text-underline-offset:3px;text-align:start;min-height:44px}
 .rt{width:100%;border-collapse:collapse;font-size:14px}
 .rt th,.rt td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 .rt td.num{text-align:center;font-weight:800}
@@ -280,7 +302,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
    </div></details>
    <div class="msg" id="evMsg"></div>
   </div>
-  <div class="tabs" id="tabs"><button data-p="pRes" class="on">النتائج</button><button data-p="pQ">الأسئلة</button><button data-p="pAll">كل الردود</button><button data-p="pSet">الإعدادات</button></div>
+  <div class="tabs" id="tabs"><button data-p="pRes" class="on">النتائج</button><button data-p="pQ">الأسئلة</button><button data-p="pAll">الردود</button><button data-p="pSet">الإعدادات</button></div>
 
   <div class="pane on" id="pRes">
    <div class="card"><div class="kpis" id="kpis"></div></div>
@@ -298,7 +320,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 
   <div class="pane" id="pAll">
-   <div class="card"><h3>كل الردود لهذه الفعالية</h3><p class="hint">يمكنك حذف رد مكرر أو تجريبي.</p><div class="scroll" id="allRs"></div></div>
+   <div class="vbar"><div class="seg" id="rvSeg" role="group" aria-label="طريقة العرض"><button data-v="list">القائمة</button><button data-v="one">رد فردي</button><button data-v="q">حسب السؤال</button></div>
+    <div class="seg" id="rrSeg" role="group" aria-label="الفئة"><button data-r="all">الكل</button><button data-r="student">الطلاب</button><button data-r="host">الهوستات</button></div></div>
+   <div class="card" data-view="list"><h3>كل الردود لهذه الفعالية</h3><p class="hint">اضغط على أي اسم لعرض إجاباته كاملة.</p><div class="scroll" id="allRs"></div></div>
+   <div class="card" data-view="one" hidden>
+    <div class="vnav"><button class="btn alt sm" id="onePrev">السابق</button><select id="oneSel" aria-label="اختر المشارك"></select><button class="btn alt sm" id="oneNext">التالي</button></div>
+    <div id="oneBox"></div></div>
+   <div class="card" data-view="q" hidden>
+    <div class="vnav"><button class="btn alt sm" id="qPrev">السابق</button><select id="qSel" aria-label="اختر السؤال"></select><button class="btn alt sm" id="qNext">التالي</button></div>
+    <div id="qBox"></div></div>
   </div>
 
   <div class="pane" id="pSet">
@@ -491,14 +521,62 @@ function renderAdmin(fromPoll){
  if(!fromPoll||!draftQ)renderQE();
  if($('qr').classList.contains('on'))$('qrCnt').textContent=qrCount();
 }
+let rView='list',rRole='all',oneId=null,qId=null;
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const when=r=>new Date(r.created_at).toLocaleString('ar-SA-u-nu-latn-ca-gregory',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+const avgOf=r=>{const v=Object.values(r.answers||{}).filter(n=>typeof n==='number');return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
+const roleAr=r=>r==='host'?'هوست':'طالب';
+const viewRs=()=>evRs().filter(r=>rRole==='all'||r.role===rRole).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+const viewQs=()=>[...(rRole==='host'?[]:qs('student')),...(rRole==='student'?[]:qs('host'))];
+const qAr=q=>q.text||q.text_en;
+const delBtn=id=>`<button class="ic del" data-del="${esc(id)}" aria-label="حذف الرد">✕</button>`;
+const openBtn=r=>`<button class="nm1" data-open="${esc(r.id)}">${esc(r.name||'—')}</button>`;
 function renderAll(){
- const rs=[...evRs()].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
- if(!rs.length){$('allRs').innerHTML='<div class="empty">لا توجد ردود بعد.</div>';return}
- $('allRs').innerHTML=`<table class="rt"><thead><tr><th>الوقت</th><th>الاسم</th><th>الجوال</th><th>النوع</th><th>اللغة</th><th>متوسط</th><th></th></tr></thead><tbody>${rs.map(r=>{const v=Object.values(r.answers||{}).filter(n=>typeof n==='number');const a=v.length?v.reduce((p,c)=>p+c,0)/v.length:null;const t=new Date(r.created_at);return `<tr><td>${esc(t.toLocaleString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}))}</td><td>${esc(r.name)}</td><td dir="ltr">${esc(r.phone||'—')}</td><td>${r.role==='host'?'هوست':'طالب'}</td><td>${r.lang==='en'?'EN':'ع'}</td><td class="num">${f1(a)}</td><td><button class="ic del" data-del="${esc(r.id)}" aria-label="حذف">✕</button></td></tr>`}).join('')}</tbody></table>`;
+ document.querySelectorAll('#rvSeg button').forEach(b=>{const on=b.dataset.v===rView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#rrSeg button').forEach(b=>{const on=b.dataset.r===rRole;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#pAll [data-view]').forEach(c=>c.hidden=c.dataset.view!==rView);
+ const rs=viewRs(),none='<div class="empty">لا توجد ردود بعد.</div>';
+ put('allRs',rs.length?`<table class="rt"><thead><tr><th>الاسم</th><th>الوقت</th><th>الجوال</th><th>النوع</th><th>اللغة</th><th>متوسط</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td>${openBtn(r)}</td><td>${esc(when(r))}</td><td><bdi dir="ltr">${esc(r.phone||'—')}</bdi></td><td>${roleAr(r.role)}</td><td>${r.lang==='en'?'EN':'ع'}</td><td class="num">${f1(avgOf(r))}</td><td>${delBtn(r.id)}</td></tr>`).join('')}</tbody></table>`:none);
+ renderOne(rs,none);renderByQ(rs,none);
 }
-$('allRs').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+function renderOne(rs,none){
+ let i=rs.findIndex(r=>r.id===oneId);if(i<0){i=0;oneId=rs[0]?.id||null}
+ $('onePrev').disabled=i<=0;$('oneNext').disabled=i>=rs.length-1;
+ if(document.activeElement!==$('oneSel')){put('oneSel',rs.map((r,n)=>`<option value="${esc(r.id)}">${n+1} من ${rs.length} · ${esc(r.name||'—')}</option>`).join(''));$('oneSel').value=oneId||''}
+ const r=rs[i];if(!r){put('oneBox',none);return}
+ const list=qs(r.role),known=new Set(questions.map(q=>q.id));
+ const block=q=>{const v=r.answers?.[q.id],c=r.comments?.[q.id],text=q.kind==='text';
+  return `<div class="oq"><h4>${esc(qAr(q))}</h4>${text?'':v==null?'<p class="empty">لم تتم الإجابة</p>':`<div class="ten" role="img" aria-label="${v} من 10">${COLORS.map((_,n)=>`<i class="${n+1===v?'on':''}">${n+1}</i>`).join('')}</div><div class="tends"><span dir="auto">${esc(q.low||L.ar.low)}</span><span dir="auto">${esc(q.high||L.ar.high)}</span></div>`}${c?`<p class="otx" dir="auto" ${text?'':'style="margin-top:10px"'}>${esc(c)}</p>`:text?'<p class="empty">لم تتم الإجابة</p>':''}</div>`};
+ const gone=[...new Set([...Object.keys(r.answers||{}),...Object.keys(r.comments||{})])].filter(k=>!known.has(k));
+ put('oneBox',`<div class="ohd"><div><h3><bdi>${esc(r.name||'—')}</bdi></h3><p>${r.role==='host'?'الضيف المستضيف':'طالب / طالبة'} · <bdi dir="ltr">${esc(r.phone||'—')}</bdi></p><p>${esc(when(r))} · أجاب ${r.lang==='en'?'بالإنجليزية':'بالعربية'} · المتوسط ${f1(avgOf(r))} من 10</p></div>${delBtn(r.id)}</div>${list.map(block).join('')}${gone.map(k=>`<div class="oq"><h4>سؤال محذوف</h4><p class="otx" dir="auto">${esc([r.answers?.[k],r.comments?.[k]].filter(x=>x!=null&&x!=='').join(' — '))}</p></div>`).join('')}`);
+}
+function renderByQ(rs,none){
+ const list=viewQs();let i=list.findIndex(q=>q.id===qId);if(i<0){i=0;qId=list[0]?.id||null}
+ $('qPrev').disabled=i<=0;$('qNext').disabled=i>=list.length-1;
+ if(document.activeElement!==$('qSel')){put('qSel',list.map((q,n)=>`<option value="${esc(q.id)}">${n+1} من ${list.length} · ${roleAr(q.role)} · ${esc(q.short||qAr(q))}</option>`).join(''));$('qSel').value=qId||''}
+ const q=list[i];if(!q){put('qBox',none);return}
+ const mine=rs.filter(r=>r.role===q.role),has=mine.filter(r=>r.answers?.[q.id]!=null||r.comments?.[q.id]);
+ let h=`<div class="ohd"><div><h3 style="font-size:26px">${esc(qAr(q))}</h3><p>${has.length} إجابة من ${mine.length}`;
+ if(q.kind!=='text'){const vs=mine.map(r=>r.answers?.[q.id]).filter(n=>typeof n==='number'),n=COLORS.map((_,k)=>vs.filter(v=>v===k+1).length),mx=Math.max(1,...n);
+  h+=` · المتوسط ${f1(vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null)} من 10</p></div></div><div class="hist" role="img" aria-label="توزيع التقييمات من 1 إلى 10">${n.map((c,k)=>`<div><b>${c||''}</b><u style="height:${c/mx*110}px;background:${COLORS[k]}"></u><span>${k+1}</span></div>`).join('')}</div>`}
+ else h+='</p></div></div>';
+ h+=has.length?has.map(r=>`<div class="oq" style="padding:8px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px">${openBtn(r)}${r.answers?.[q.id]!=null?`<b dir="ltr" style="flex:none">${esc(r.answers[q.id])} / 10</b>`:''}</div>${r.comments?.[q.id]?`<p class="otx" dir="auto">${esc(r.comments[q.id])}</p>`:''}</div>`).join(''):none;
+ put('qBox',h);
+}
+$('rvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rView=b.dataset.v;renderAll()}});
+$('rrSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rRole=b.dataset.r;renderAll()}});
+$('oneSel').addEventListener('change',e=>{oneId=e.target.value;e.target.blur();renderAll()});
+$('qSel').addEventListener('change',e=>{qId=e.target.value;e.target.blur();renderAll()});
+const stepOne=d=>{const a=viewRs(),n=a[a.findIndex(r=>r.id===oneId)+d];if(n){oneId=n.id;renderAll()}};
+const stepQ=d=>{const a=viewQs(),n=a[a.findIndex(q=>q.id===qId)+d];if(n){qId=n.id;renderAll()}};
+$('onePrev').addEventListener('click',()=>stepOne(-1));$('oneNext').addEventListener('click',()=>stepOne(1));
+$('qPrev').addEventListener('click',()=>stepQ(-1));$('qNext').addEventListener('click',()=>stepQ(1));
+$('pAll').addEventListener('click',async e=>{
+ const o=e.target.closest('[data-open]');if(o){oneId=o.dataset.open;rView='one';renderAll();$('tabs').scrollIntoView();return}
+ const b=e.target.closest('[data-del]');if(!b)return;
  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='حذف؟';b.style.width='auto';b.style.padding='0 10px';return}
- try{await rpc('admin_delete_response',{p_pin:pin,p_id:b.dataset.del});await refreshAdmin();renderAdmin(true)}catch(err){b.textContent='!'}});
+ const a=viewRs(),i=a.findIndex(r=>r.id===b.dataset.del);
+ try{await rpc('admin_delete_response',{p_pin:pin,p_id:b.dataset.del});if(oneId===b.dataset.del)oneId=(a[i+1]||a[i-1])?.id||null;await refreshAdmin();renderAdmin(true)}catch(err){b.textContent='!'}});
 
 $('evSel').addEventListener('change',async e=>{const id=e.target.value||null;$('evMsg').textContent='';
  try{await rpc('admin_set_setting',{p_pin:pin,p_key:'current_event',p_value:id});settings.current_event=id;$('evMsg').textContent=id?'تم فتح التقييم لهذه الفعالية':'تم إغلاق التقييم';renderAdmin(true)}
