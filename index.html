@@ -128,7 +128,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .bars .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .bars .t{height:14px;border-radius:8px;background:var(--line);overflow:hidden}
 .bars .t i{display:block;height:100%;border-radius:8px}
-.bars .v{font-weight:800;text-align:left;white-space:nowrap}
+.bars .v{font-weight:800;text-align:end;white-space:nowrap}
 .cmts p{margin:6px 0;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .cmts .en,.qe .en{direction:ltr;text-align:left}
 .msg{font-size:15px;color:var(--mut);min-height:22px}
@@ -172,6 +172,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:ltr;margin:16px 0 22px;text-align:center;font-size:14px}
 .hist div{display:flex;flex-direction:column;justify-content:end;height:170px}.hist u{display:block;text-decoration:none;border-radius:8px 8px 0 0;margin:2px 0 4px;min-height:2px}
 @media(max-width:600px){.vnav{flex-wrap:wrap;justify-content:space-between}.vnav select{order:-1;flex:1 0 100%}.tabs{gap:0;justify-content:space-between}.tabs button{padding:10px 8px}}
+.hl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.hl p{margin:0}.hl .nmh{font-weight:800;font-size:18px;overflow-wrap:anywhere}.hl .ops{display:flex;flex-wrap:wrap;gap:8px}
+.hl a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.pill{display:inline-block;border-radius:20px;padding:2px 12px;font-size:14px;font-weight:700;background:#FCE9D3;color:#7A3B05}.pill.ok{background:#D5F0DF;color:#0A5C36}
 .nm1{font:inherit;font-weight:800;color:inherit;text-decoration:underline;text-underline-offset:3px;text-align:start;min-height:44px}
 .rt{width:100%;border-collapse:collapse;font-size:14px}
 .rt th,.rt td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -223,6 +227,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <label class="flb" for="nmPhone" id="phL"></label>
   <input id="nmPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr">
   <div class="phh" id="phH"></div>
+  <div class="phh" id="ipH"></div>
   <div class="nav"><button class="btn alt" id="nmBack"></button><button class="btn" id="nmGo" disabled></button></div>
  </div></div>
  <div class="band"></div>
@@ -257,6 +262,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <!-- PIN -->
 <section class="scr" id="pin">
+ <div class="top"><img class="logo" alt="" src="logo.png"><button class="btn alt sm" data-alang></button></div>
  <div class="pn"><div class="in">
   <h2 style="font-size:34px">صفحة الفريق</h2>
   <p style="color:var(--mut)">أدخل رمز الفريق للمتابعة</p>
@@ -285,7 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <!-- ADMIN -->
 <section class="scr" id="admin">
- <div class="top"><img class="logo" alt="" src="logo.png"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-qr="student">QR الطلاب</button><button class="btn sm" data-qr="host" style="background:#B95A08">QR الضيف المستضيف</button><button class="btn alt sm" id="toKiosk">شاشة التقييم</button><button class="btn alt sm" id="logout">خروج</button></div></div>
+ <div class="top"><img class="logo" alt="" src="logo.png"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-qr="student">QR الطلاب</button><button class="btn sm" id="openHosts" style="background:#B95A08">روابط الهوستات</button><button class="btn alt sm" id="toKiosk">شاشة التقييم</button><button class="btn alt sm" id="logout">خروج</button><button class="btn alt sm" data-alang></button></div></div>
  <div class="ad">
   <h2>صفحة الفريق</h2>
   <div class="card">
@@ -302,7 +308,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
    </div></details>
    <div class="msg" id="evMsg"></div>
   </div>
-  <div class="tabs" id="tabs"><button data-p="pRes" class="on">النتائج</button><button data-p="pQ">الأسئلة</button><button data-p="pAll">الردود</button><button data-p="pSet">الإعدادات</button></div>
+  <div class="tabs" id="tabs"><button data-p="pRes" class="on">النتائج</button><button data-p="pQ">الأسئلة</button><button data-p="pAll">الردود</button><button data-p="pHost">روابط الهوستات</button><button data-p="pSet">الإعدادات</button></div>
 
   <div class="pane on" id="pRes">
    <div class="card"><div class="kpis" id="kpis"></div></div>
@@ -314,8 +320,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 
   <div class="pane" id="pQ">
-   <div class="card"><h3>أسئلة الطلاب</h3><p class="hint">كل سؤال يُقيَّم من 1 إلى 10. فعّل «مربع ملاحظات» لإضافة خانة كتابة تحت السؤال.</p><div id="qeS"></div><button class="btn alt sm" data-add="student" style="margin-top:12px">+ إضافة سؤال للطلاب</button></div>
-   <div class="card"><h3>Guest host questions</h3><p class="hint">أسئلة الهوستات تظهر بالإنجليزية.</p><div id="qeH"></div><button class="btn alt sm" data-add="host" style="margin-top:12px">+ إضافة سؤال للهوستات</button></div>
+   <div class="card"><h3>أسئلة الطلاب</h3><p class="hint">كل سؤال إما تقييم من 1 إلى 10 أو إجابة مكتوبة. اكتبه بالعربية والإنجليزية.</p><div id="qeS"></div><button class="btn alt sm" data-add="student" style="margin-top:12px">+ إضافة سؤال للطلاب</button></div>
+   <div class="card"><h3>أسئلة الهوستات</h3><p class="hint">يظهر السؤال باللغة التي يختارها المشارك.</p><div id="qeH"></div><button class="btn alt sm" data-add="host" style="margin-top:12px">+ إضافة سؤال للهوستات</button></div>
    <div class="row" style="margin-top:20px"><button class="btn" id="saveQ">حفظ الأسئلة</button><button class="btn alt" id="resetQ">تراجع عن التعديلات</button><div class="msg" id="qMsg"></div></div>
   </div>
 
@@ -331,6 +337,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div id="qBox"></div></div>
   </div>
 
+  <div class="pane" id="pHost">
+   <div class="card"><h3>روابط الهوستات</h3><p class="hint">لكل هوست رابط خاص يعمل مرة واحدة فقط. أرسله له على الخاص، ويبقى صالحًا حتى بعد إغلاق الفعالية.</p>
+    <form class="row" id="hlForm"><div class="fld"><label for="hlName">اسم الهوست</label><input id="hlName" maxlength="60" autocomplete="off"></div><button class="btn" id="hlAdd">إنشاء رابط</button></form>
+    <div class="msg" id="hlMsg" role="status"></div><div id="hlList"></div></div>
+  </div>
+
   <div class="pane" id="pSet">
    <div class="card"><h3>لون الخلفية</h3><div class="sw" id="sw"></div></div>
    <div class="card"><h3>تغيير رمز الفريق</h3>
@@ -342,7 +354,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <div class="save" id="saveSt" hidden></div>
-<button class="staff" id="staffBtn">الفريق</button>
+<button class="staff" id="staffBtn">الفريق · Team</button>
 <div id="sheet" style="position:fixed;left:-99999px;top:0;width:1123px;background:#fff;color:#2f3330;font-family:Almarai,sans-serif;direction:rtl"></div>
 
 <script src="config.js"></script>
@@ -355,15 +367,16 @@ const CFG=window.SURVEY_CONFIG||{};
 const COLORS=['#d9534f','#e8663d','#EE7F1A','#E39A12','#c9b412','#8DC63F','#4fb85a','#16a35a','#00974B','#0A5C36'];
 const L={
  ar:{dir:'rtl',welT:'شاركنا رأيك في اللقاء',welP:'اختر من أنت للبدء',st:'أنا طالب / طالبة',hs:'أنا الضيف المستضيف',cnt:n=>n+' أسئلة سريعة',closed:'التقييم غير مفتوح حاليًا',other:'English',
-  role:{student:'طالب / طالبة',host:'الضيف المستضيف'},ask:'بياناتك',name:'الاسم الكامل',phone:'رقم الجوال',phH:'إذا لم يكن الرقم سعوديًا فأضف مفتاح الدولة (مثل ‎+44)',
+  role:{student:'طالب / طالبة',host:'الضيف المستضيف'},ask:'بياناتك',name:'الاسم الكامل',phone:'رقم الجوال',phH:'إذا لم يكن الرقم سعوديًا فأضف مفتاح الدولة (مثل ‎+44)',ipH:'يُسجَّل عنوان IP الخاص بك مع إجاباتك لحماية الاستبيان من الردود المزيفة.',
   start:'ابدأ التقييم',cancel:'رجوع',next:'التالي',back:'رجوع',send:'إرسال',skip:'تخطَّ',low:'أبدًا',high:'كثيرًا جدًا',textPh:'اكتب إجابتك هنا…',
-  ty:['شكرًا لك!','تم إرسال تقييمك بنجاح. يمكنك إغلاق الصفحة.'],again:'إرسال تقييم آخر',err:'تعذّر الإرسال. تأكد من الاتصال ثم اضغط «إرسال» مرة أخرى.'},
+  ty:['شكرًا لك!','تم إرسال تقييمك بنجاح. يمكنك إغلاق الصفحة.'],again:'إرسال تقييم آخر',used:'تم استخدام هذا الرابط من قبل. تواصل مع المنظمين.',err:'تعذّر الإرسال. تأكد من الاتصال ثم اضغط «إرسال» مرة أخرى.'},
  en:{dir:'ltr',welT:'Tell us about today\'s session',welP:'Choose who you are to start',st:'I\'m a student',hs:'I\'m the guest host',cnt:n=>n+' quick questions',closed:'The survey is not open right now',other:'العربية',
-  role:{student:'Student',host:'Guest host'},ask:'Your details',name:'Full name',phone:'Mobile number',phH:'Include the country code if it is not a Saudi number (e.g. +44)',
+  role:{student:'Student',host:'Guest host'},ask:'Your details',name:'Full name',phone:'Mobile number',phH:'Include the country code if it is not a Saudi number (e.g. +44)',ipH:'Your IP address is recorded with your answers to protect the survey from fake responses.',
   start:'Start',cancel:'Back',next:'Next',back:'Back',send:'Submit',skip:'Skip',low:'Not at all',high:'Extremely',textPh:'Write your answer here…',
-  ty:['Thank you!','Your feedback has been sent. You can close this page.'],again:'Send another response',err:'Could not send. Check your connection and press Submit again.'}};
+  ty:['Thank you!','Your feedback has been sent. You can close this page.'],again:'Send another response',used:'This link has already been used. Please contact the organizers.',err:'Could not send. Check your connection and press Submit again.'}};
 let lang='ar';
-const FOR=new URLSearchParams(location.search).get('for')==='host'?'host':'student';
+const QP=new URLSearchParams(location.search),HT=QP.get('host'),FOR=HT||QP.get('for')==='host'?'host':'student';
+const HMSG={used:'تم استخدام هذا الرابط من قبل · This link has already been used',invalid:'اطلب رابطك الخاص من المنظمين · Please ask the organizers for your personal link'};
 const tr=(q,f)=>lang==='en'?(q[f+'_en']||q[f]||''):(q[f]||q[f+'_en']||'');
 const THEMES={
  white:{n:'أبيض',bg:'#ffffff',ink:'#2f3330',mut:'#6b726d',card:'#f4f8f6',line:'#e2e9e5',h:'#0A5C36',h2:'#00974B'},
@@ -378,10 +391,27 @@ const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const surveyUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 
+/* ---------- dashboard language ---------- */
+const EN={"روابط الهوستات":"Host links","لكل هوست رابط خاص يعمل مرة واحدة فقط. أرسله له على الخاص، ويبقى صالحًا حتى بعد إغلاق الفعالية.":"Each host gets a private link that works once. Send it to them directly. It keeps working after you close the event.","اسم الهوست":"Host name","إنشاء رابط":"Create link","تم الرد":"Answered","تم الرد ثم حُذف":"Answered, then deleted","بانتظار الرد":"Waiting","عرض الرد":"View answer","واتساب":"WhatsApp","نسخ الرابط":"Copy link","حذف الرابط":"Delete link","لا توجد روابط بعد. اكتب اسم الهوست لإنشاء رابطه.":"No links yet. Type a host's name to create one.","اكتب اسم الهوست أولًا":"Type the host’s name first","تم إنشاء الرابط. أرسله للهوست على الخاص.":"Link created. Send it to the host privately.","تم نسخ الرابط":"Link copied","رابط خاص باسم":"Private link made for","صفحة الفريق":"Team page","أدخل رمز الفريق للمتابعة":"Enter the team PIN to continue","رجوع":"Back","دخول":"Enter","رجوع لصفحة الفريق":"Back to team page","QR الطلاب":"Student QR","QR الضيف المستضيف":"Guest host QR","شاشة التقييم":"Survey screen","خروج":"Log out","الفعالية الحالية":"Current event","الفعالية المختارة هنا هي التي تُحفظ عليها تقييمات كل من يمسح الرمز.":"Everyone who scans the code is saved under the event selected here.","الفعالية المفتوحة للتقييم":"Event open for feedback","+ فعالية جديدة":"+ New event","اسم الفعالية":"Event name","مثال: إنجليش كافيه – ثانوية الأحساء":"e.g. English Café – Al-Ahsa High School","التاريخ":"Date","المدرسة":"School","المقهى":"Café","إضافة وفتحها للتقييم":"Add and open for feedback","النتائج":"Results","الأسئلة":"Questions","الردود":"Responses","الإعدادات":"Settings","أسئلة الطلاب · المتوسط من 10":"Student questions · average out of 10","أسئلة الهوستات · المتوسط من 10":"Host questions · average out of 10","المشاركون في التقييم":"Who responded","الملاحظات والاقتراحات":"Comments and suggestions","تصدير PDF":"Export PDF","تصدير Excel (CSV)":"Export Excel (CSV)","أسئلة الطلاب":"Student questions","أسئلة الهوستات":"Host questions","كل سؤال إما تقييم من 1 إلى 10 أو إجابة مكتوبة. اكتبه بالعربية والإنجليزية.":"Each question is a 1–10 rating or a written answer. Write it in Arabic and English.","يظهر السؤال باللغة التي يختارها المشارك.":"People see each question in the language they choose.","+ إضافة سؤال للطلاب":"+ Add student question","+ إضافة سؤال للهوستات":"+ Add host question","حفظ الأسئلة":"Save questions","تراجع عن التعديلات":"Undo changes","طريقة العرض":"View","القائمة":"List","رد فردي":"Individual","حسب السؤال":"By question","الفئة":"Group","الكل":"All","الطلاب":"Students","الهوستات":"Hosts","كل الردود لهذه الفعالية":"All responses for this event","اضغط على أي اسم لعرض إجاباته كاملة.":"Tap a name to see their full answers.","السابق":"Previous","التالي":"Next","اختر المشارك":"Choose a person","اختر السؤال":"Choose a question","لون الخلفية":"Background color","تغيير رمز الفريق":"Change team PIN","الرمز الجديد (4 أرقام أو أكثر)":"New PIN (4 digits or more)","حفظ الرمز":"Save PIN","أبيض":"White","سماوي":"Sky","أزرق":"Blue","أخضر فاتح":"Light green","أخضر غامق":"Dark green","الرمز غير صحيح":"Wrong PIN","محاولات كثيرة خاطئة. انتظر 15 دقيقة ثم حاول مجددًا.":"Too many wrong tries. Wait 15 minutes and try again.","تعذّر الاتصال، حاول مرة أخرى":"Could not connect. Try again.","انتهت الجلسة، أدخل الرمز مرة أخرى":"Session ended. Enter the PIN again.","— لا شيء (التقييم مغلق) —":"— None (survey closed) —","تقييم طالب":"student responses","تقييم هوست":"host responses","المتوسط العام من 10":"overall average out of 10","ملاحظة مكتوبة":"written answers","لا توجد تقييمات طلاب لهذه الفعالية بعد.":"No student responses for this event yet.","لا توجد تقييمات هوستات لهذه الفعالية بعد.":"No host responses for this event yet.","لا يوجد مشاركون بعد.":"Nobody has responded yet.","لا توجد ملاحظات بعد.":"No comments yet.","لا توجد ملاحظات.":"No comments.","لا توجد ردود بعد.":"No responses yet.","لم يرسل أي هوست تقييمه لهذه الفعالية بعد.":"No host has submitted feedback for this event yet.","هوست":"Host","طالب":"Student","الضيف المستضيف":"Guest host","طالب / طالبة":"Student","حذف الرد":"Delete response","الاسم":"Name","الوقت":"Time","الجوال":"Mobile","النوع":"Type","اللغة":"Language","متوسط":"Average","المتوسط":"Average","من":"of","الإجابات":"Answers","عنوان IP":"IP address","غير مسجَّل":"not recorded","أجاب بالإنجليزية":"answered in English","أجاب بالعربية":"answered in Arabic","لم تتم الإجابة":"Not answered","سؤال محذوف":"Deleted question","توزيع التقييمات من 1 إلى 10":"Ratings from 1 to 10","حذف؟":"Delete?","تم فتح التقييم لهذه الفعالية":"This event is now open for feedback","تم إغلاق التقييم":"Survey closed","تعذّر الحفظ، حاول مرة أخرى":"Could not save. Try again.","اكتب اسم الفعالية أولًا":"Write the event name first","تمت إضافة الفعالية وفتحها للتقييم":"Event added and opened for feedback","نوع السؤال":"Question type","تقييم من 1 إلى 10":"Rating from 1 to 10","إجابة مكتوبة (اختياري)":"Written answer (optional)","أعلى":"Move up","أسفل":"Move down","حذف":"Delete","لا توجد أسئلة. أضف سؤالًا واحدًا على الأقل.":"No questions. Add at least one.","تعديلات غير محفوظة":"Unsaved changes","يوجد سؤال بدون نص. اكتب النص أو احذف السؤال.":"A question has no text. Write it or delete the question.","يجب أن يبقى سؤال واحد على الأقل لكل فئة.":"Keep at least one question for each group.","جاري الحفظ…":"Saving…","تم الحفظ. تظهر الأسئلة الجديدة لكل من يفتح الرابط الآن.":"Saved. Anyone who opens the link now sees the new questions.","تعذّر الحفظ: ":"Could not save: ","الرمز قصير جدًا":"PIN is too short","تعذّر الحفظ":"Could not save","⚠ لم تُفتح أي فعالية للتقييم":"⚠ No event is open for feedback","تعذّر تحميل مولّد QR":"Could not load the QR generator","اختر فعالية أولًا":"Choose an event first","أدوات التصدير لم تُحمَّل، تحقق من الاتصال":"Export tools did not load. Check your connection.","جاري تجهيز الملف...":"Preparing the file…","الفعالية":"Event","جمعية أصدقاء السعودية · إنجليش كافيه":"Saudi Friendship · English Café","نتائج قياس الأثر":"Impact results","صدر في ":"Issued "," · جمعية أصدقاء السعودية":" · Saudi Friendship","تم تنزيل الملف":"File downloaded","لم يكتمل التصدير: ":"Export failed: ","حاول مرة أخرى":"try again","تم تغيير الرمز. أعطه فقط لمن تثق بهم.":"PIN changed. Only share it with people you trust."};
+let alang=LS.get('ec_alang','ar')==='en'?'en':'ar';
+const t=k=>alang==='en'?(EN[k]??k):k;
+const aq=(q,f)=>alang==='en'?(q[f+'_en']||q[f]||''):(q[f]||q[f+'_en']||'');
+const STATIC=[];
+for(const root of [$('pin'),$('admin'),$('qrBack')]){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(k in EN)STATIC.push(()=>{n.data=t(k)})}
+ for(const e of [root,...root.querySelectorAll('[placeholder],[aria-label]')])for(const a of ['placeholder','aria-label']){const k=e.getAttribute(a);if(k&&k in EN)STATIC.push(()=>e.setAttribute(a,t(k)))}
+}
+function applyALang(){
+ for(const id of ['pin','admin']){$(id).dir=alang==='en'?'ltr':'rtl';$(id).lang=alang}
+ STATIC.forEach(f=>f());document.querySelectorAll('[data-alang]').forEach(b=>{b.textContent=alang==='en'?'العربية':'English';b.lang=alang==='en'?'ar':'en'});
+}
+
 /* ---------- backend ---------- */
 async function api(path,opt={}){
  const r=await fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.key,'Content-Type':'application/json',...(opt.headers||{})}});
  const t=await r.text();
+ if(r.status===403&&path.startsWith('rpc/admin_'))throw new Error('bad pin');
  if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m||('HTTP '+r.status))}
  return t?JSON.parse(t):null;
 }
@@ -394,9 +424,9 @@ const qs=r=>questions.filter(q=>q.role===r).sort((a,b)=>a.position-b.position);
 const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('staffBtn').hidden=!['langScr','welcome'].includes(id);window.scrollTo(0,0)};
 const setSave=t=>{const e=$('saveSt');e.hidden=!t;e.textContent=t||''};
 
-function applyTheme(k){const t=THEMES[k]||THEMES.white;const r=document.documentElement;theme=THEMES[k]?k:'white';
- r.style.setProperty('--bg',t.bg);r.style.setProperty('--ink',t.ink);r.style.setProperty('--mut',t.mut);r.style.setProperty('--card',t.card);r.style.setProperty('--line',t.line);r.style.setProperty('--h',t.h);r.style.setProperty('--h2',t.h2);r.classList.toggle('dk',!!t.dk);r.style.colorScheme=t.dk?'dark':'light';
- $('sw').innerHTML=Object.entries(THEMES).map(([key,v])=>`<button data-k="${key}" class="${key===theme?'on':''}"><i style="background:${v.bg}"></i>${v.n}</button>`).join('');}
+function applyTheme(k){const th=THEMES[k]||THEMES.white;const r=document.documentElement;theme=THEMES[k]?k:'white';
+ r.style.setProperty('--bg',th.bg);r.style.setProperty('--ink',th.ink);r.style.setProperty('--mut',th.mut);r.style.setProperty('--card',th.card);r.style.setProperty('--line',th.line);r.style.setProperty('--h',th.h);r.style.setProperty('--h2',th.h2);r.classList.toggle('dk',!!th.dk);r.style.colorScheme=th.dk?'dark':'light';
+ $('sw').innerHTML=Object.entries(THEMES).map(([key,v])=>`<button data-k="${key}" class="${key===theme?'on':''}"><i style="background:${v.bg}"></i>${t(v.n)}</button>`).join('');}
 applyTheme(LS.get('ec_theme','white'));
 
 /* ---------- public load ---------- */
@@ -410,6 +440,12 @@ async function loadPublic(){
   curEvent=null;
   if(settings.current_event){const e=await api('events?select=id,name,date&id=eq.'+encodeURIComponent(settings.current_event));curEvent=e&&e[0]||null}
  }catch(e){$('evNameL').textContent='تعذّر الاتصال · Could not connect';return}
+ if(FOR==='host'){
+  let h={status:'invalid'};
+  if(HT){try{h=await rpc('host_link_info',{p_token:HT})}catch(e){$('evNameL').textContent='تعذّر الاتصال · Could not connect';return}}
+  curEvent=h.status==='ok'?{name:h.event,date:h.date}:null;if(h.status==='ok'&&!who)who=h.name;
+  if(!curEvent){$('evNameL').textContent=HMSG[h.status];$('goAr').disabled=$('goEn').disabled=true;return}
+ }
  $('evNameL').textContent=curEvent?evText():'التقييم غير مفتوح حاليًا · The survey is not open right now';
  $('goAr').disabled=$('goEn').disabled=!curEvent||!qs(FOR).length;
  renderWelcome();
@@ -430,7 +466,7 @@ $('chLang').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
 /* ---------- respondent flow ---------- */
 function start(r){role=r;step=0;ans={};notes={};$('qErr').textContent='';const T=L[lang];
  $('nmIn').dir=T.dir;$('nmIn').lang=lang;$('nmRole').textContent=T.role[r];$('nmT').textContent=T.ask;
- $('nmL').textContent=T.name;$('phL').textContent=T.phone;$('phH').textContent=T.phH;$('nmName').dir=T.dir;
+ $('nmL').textContent=T.name;$('phL').textContent=T.phone;$('phH').textContent=T.phH;$('ipH').textContent=T.ipH;$('ipH').hidden=r!=='host';$('nmName').dir=T.dir;
  $('nmName').value=who;$('nmPhone').value=phone;$('nmBack').textContent=T.cancel;$('nmGo').textContent=T.start;chkName();show('nameScr');setTimeout(()=>$('nmName').focus(),60)}
 const phoneOk=v=>(v.match(/\d/g)||[]).length>=7;
 function chkName(){$('nmGo').disabled=!$('nmName').value.trim()||!phoneOk($('nmPhone').value)}
@@ -466,19 +502,23 @@ $('again').addEventListener('click',()=>{who='';phone='';show('langScr')});
 
 async function submit(){
  const comments={};for(const[k,v]of Object.entries(notes)){if(v&&v.trim())comments[k]=v.trim()}
- const doc={event_id:curEvent.id,role,name:who,phone,lang,answers:ans,comments};
  const btn=$('next');btn.disabled=true;$('qErr').textContent='';
- try{await api('responses',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(doc)})}
- catch(e){btn.disabled=false;$('qErr').textContent=L[lang].err;return}
- const T=L[lang];$('tyT').textContent=T.ty[0];$('tyP').textContent=T.ty[1];$('again').textContent=T.again;$('thanks').dir=T.dir;show('thanks');
+ try{
+  if(role==='host')await rpc('submit_host',{p_token:HT,p_name:who,p_phone:phone,p_lang:lang,p_answers:ans,p_comments:comments});
+  else await api('responses',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({event_id:curEvent.id,role,name:who,phone,lang,answers:ans,comments})});
+ }catch(e){btn.disabled=false;$('qErr').textContent=/link not valid/.test(e.message)?L[lang].used:L[lang].err;return}
+ const T=L[lang];$('tyT').textContent=T.ty[0];$('tyP').textContent=T.ty[1];$('again').textContent=T.again;$('again').hidden=role==='host';$('thanks').dir=T.dir;show('thanks');
 }
 
 /* ---------- staff ---------- */
+applyALang();
+document.querySelectorAll('[data-alang]').forEach(b=>b.addEventListener('click',()=>{alang=alang==='en'?'ar':'en';LS.set('ec_alang',alang);
+ ['evMsg','qMsg','hlMsg','pdfMsg','pinMsg','pinErr'].forEach(i=>$(i).textContent='');applyALang();applyTheme(theme);if($('admin').classList.contains('on'))renderAdmin()}));
 $('staffBtn').addEventListener('click',()=>{if(pin){openAdmin();return}$('pinIn').value='';$('pinErr').textContent='';show('pin');setTimeout(()=>$('pinIn').focus(),50)});
 $('pinBack').addEventListener('click',()=>show('langScr'));
 async function tryPin(){const p=$('pinIn').value.trim();if(!p)return;$('pinErr').textContent='';
- try{const ok=await rpc('admin_check',{p_pin:p});if(!ok){$('pinErr').textContent='الرمز غير صحيح';return}pin=p;SS.set('ec_pin',p);openAdmin()}
- catch(e){$('pinErr').textContent=/too many/.test(e.message)?'محاولات كثيرة خاطئة. انتظر 15 دقيقة ثم حاول مجددًا.':'تعذّر الاتصال، حاول مرة أخرى'}}
+ try{const ok=await rpc('admin_check',{p_pin:p});if(!ok){$('pinErr').textContent=t('الرمز غير صحيح');return}pin=p;SS.set('ec_pin',p);openAdmin()}
+ catch(e){$('pinErr').textContent=/too many/.test(e.message)?t('محاولات كثيرة خاطئة. انتظر 15 دقيقة ثم حاول مجددًا.'):t('تعذّر الاتصال، حاول مرة أخرى')}}
 $('pinGo').addEventListener('click',tryPin);$('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
 $('logout').addEventListener('click',()=>{pin=null;SS.set('ec_pin',null);stopPoll();show('langScr')});
 $('toKiosk').addEventListener('click',()=>{stopPoll();loadPublic();show('langScr')});
@@ -487,7 +527,7 @@ $('fDate').value=today();
 
 async function refreshAdmin(){
  try{const d=await rpc('admin_data',{p_pin:pin});adm=d||{events:[],responses:[]};questions=adm.questions||questions;settings=adm.settings||settings}
- catch(e){if(/pin/i.test(e.message)){pin=null;SS.set('ec_pin',null);stopPoll();show('pin');$('pinErr').textContent='انتهت الجلسة، أدخل الرمز مرة أخرى'}return false}
+ catch(e){if(/pin/i.test(e.message)){pin=null;SS.set('ec_pin',null);stopPoll();show('pin');$('pinErr').textContent=t('انتهت الجلسة، أدخل الرمز مرة أخرى')}return false}
  return true;
 }
 function stopPoll(){clearInterval(pollT);pollT=null}
@@ -499,7 +539,7 @@ function evRs(){return(adm.responses||[]).filter(r=>r.event_id===curId())}
 function stats(){
  const rs=evRs(),st=rs.filter(r=>r.role==='student'),hs=rs.filter(r=>r.role==='host');
  const avg=(arr,id)=>{const v=arr.map(x=>x.answers&&x.answers[id]).filter(n=>typeof n==='number');return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
- const lbl=q=>q?(q.short||q.short_en||q.text):'';
+ const lbl=q=>q?(aq(q,'short')||aq(q,'text')):'';
  const cm=[];for(const r of rs)for(const[qid,t]of Object.entries(r.comments||{})){if(t)cm.push({role:r.role,n:r.name,t,en:r.lang==='en',q:lbl(questions.find(q=>q.id===qid))})}
  const sc=r=>qs(r).filter(q=>q.kind!=='text');
  return{rs,st,hs,S:sc('student').map(q=>({s:lbl(q),v:avg(st,q.id)})),H:sc('host').map(q=>({s:lbl(q),v:avg(hs,q.id)})),cm};
@@ -509,56 +549,56 @@ const colorFor=v=>v==null?'#ccc':COLORS[Math.max(0,Math.min(9,Math.round(v)-1))]
 const bar=v=>`<span class="t"><i style="width:${v==null?0:v*10}%;background:${colorFor(v)}"></i></span>`;
 function renderAdmin(fromPoll){
  const evs=[...(adm.events||[])].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
- if(document.activeElement!==$('evSel'))$('evSel').innerHTML='<option value="">— لا شيء (التقييم مغلق) —</option>'+evs.map(e=>`<option value="${esc(e.id)}" ${e.id===curId()?'selected':''}>${esc(e.name)}${e.date?' · '+esc(e.date):''}</option>`).join('');
+ if(document.activeElement!==$('evSel'))$('evSel').innerHTML=`<option value="">${t('— لا شيء (التقييم مغلق) —')}</option>`+evs.map(e=>`<option value="${esc(e.id)}" ${e.id===curId()?'selected':''}>${esc(e.name)}${e.date?' · '+esc(e.date):''}</option>`).join('');
  const x=stats(),all=[...x.S,...x.H].map(q=>q.v).filter(v=>v!=null);
- $('kpis').innerHTML=[[x.st.length,'تقييم طالب'],[x.hs.length,'تقييم هوست'],[all.length?f1(all.reduce((a,b)=>a+b,0)/all.length):'—','المتوسط العام من 10'],[x.cm.length,'ملاحظة مكتوبة']].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+ $('kpis').innerHTML=[[x.st.length,t('تقييم طالب')],[x.hs.length,t('تقييم هوست')],[all.length?f1(all.reduce((a,b)=>a+b,0)/all.length):'—',t('المتوسط العام من 10')],[x.cm.length,t('ملاحظة مكتوبة')]].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
  const rows=a=>a.map(q=>`<div class="r"><span>${esc(q.s)}</span>${bar(q.v)}<span class="v">${f1(q.v)}</span></div>`).join('');
- $('barS').innerHTML=x.st.length?rows(x.S):'<div class="empty">لا توجد تقييمات طلاب لهذه الفعالية بعد.</div>';
- $('barH').innerHTML=x.hs.length?rows(x.H):'<div class="empty">لا توجد تقييمات هوستات لهذه الفعالية بعد.</div>';
- $('names').innerHTML=x.rs.length?`<p><b>الطلاب (${x.st.length}):</b> ${x.st.map(r=>esc(r.name||'—')).join('، ')||'—'}</p><p><b>الهوستات (${x.hs.length}):</b> ${x.hs.map(r=>esc(r.name||'—')).join('، ')||'—'}</p>`:'<div class="empty">لا يوجد مشاركون بعد.</div>';
- $('cmts').innerHTML=x.cm.length?x.cm.map(c=>`<p class="${c.en?'en':''}"><b>${esc(c.n||'—')}</b>${c.q?' <span style="color:var(--mut)">('+esc(c.q)+')</span>':''}: ${esc(c.t)}</p>`).join(''):'<div class="empty">لا توجد ملاحظات بعد.</div>';
- renderAll();
+ $('barS').innerHTML=x.st.length?rows(x.S):`<div class="empty">${t('لا توجد تقييمات طلاب لهذه الفعالية بعد.')}</div>`;
+ $('barH').innerHTML=x.hs.length?rows(x.H):`<div class="empty">${t('لا توجد تقييمات هوستات لهذه الفعالية بعد.')}</div>`;
+ $('names').innerHTML=x.rs.length?`<p><b>${t('الطلاب')} (${x.st.length}):</b> ${x.st.map(r=>esc(r.name||'—')).join(alang==='en'?', ':'، ')||'—'}</p><p><b>${t('الهوستات')} (${x.hs.length}):</b> ${x.hs.map(r=>esc(r.name||'—')).join(alang==='en'?', ':'، ')||'—'}</p>`:`<div class="empty">${t('لا يوجد مشاركون بعد.')}</div>`;
+ $('cmts').innerHTML=x.cm.length?x.cm.map(c=>`<p dir="auto"><b>${esc(c.n||'—')}</b>${c.q?' <span style="color:var(--mut)">('+esc(c.q)+')</span>':''}: ${esc(c.t)}</p>`).join(''):`<div class="empty">${t('لا توجد ملاحظات بعد.')}</div>`;
+ renderAll();renderHL();
  if(!fromPoll||!draftQ)renderQE();
  if($('qr').classList.contains('on'))$('qrCnt').textContent=qrCount();
 }
 let rView='list',rRole='all',oneId=null,qId=null;
 const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
-const when=r=>new Date(r.created_at).toLocaleString('ar-SA-u-nu-latn-ca-gregory',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+const when=r=>new Date(r.created_at).toLocaleString(alang==='en'?'en-GB':'ar-SA-u-nu-latn-ca-gregory',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
 const avgOf=r=>{const v=Object.values(r.answers||{}).filter(n=>typeof n==='number');return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
-const roleAr=r=>r==='host'?'هوست':'طالب';
+const roleAr=r=>r==='host'?t('هوست'):t('طالب');
 const viewRs=()=>evRs().filter(r=>rRole==='all'||r.role===rRole).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
 const viewQs=()=>[...(rRole==='host'?[]:qs('student')),...(rRole==='student'?[]:qs('host'))];
-const qAr=q=>q.text||q.text_en;
-const delBtn=id=>`<button class="ic del" data-del="${esc(id)}" aria-label="حذف الرد">✕</button>`;
+const qAr=q=>aq(q,'text');
+const delBtn=id=>`<button class="ic del" data-del="${esc(id)}" aria-label="${t('حذف الرد')}">✕</button>`;
 const openBtn=r=>`<button class="nm1" data-open="${esc(r.id)}">${esc(r.name||'—')}</button>`;
 function renderAll(){
  document.querySelectorAll('#rvSeg button').forEach(b=>{const on=b.dataset.v===rView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  document.querySelectorAll('#rrSeg button').forEach(b=>{const on=b.dataset.r===rRole;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  document.querySelectorAll('#pAll [data-view]').forEach(c=>c.hidden=c.dataset.view!==rView);
- const rs=viewRs(),none='<div class="empty">لا توجد ردود بعد.</div>';
- put('allRs',rs.length?`<table class="rt"><thead><tr><th>الاسم</th><th>الوقت</th><th>الجوال</th><th>النوع</th><th>اللغة</th><th>متوسط</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td>${openBtn(r)}</td><td>${esc(when(r))}</td><td><bdi dir="ltr">${esc(r.phone||'—')}</bdi></td><td>${roleAr(r.role)}</td><td>${r.lang==='en'?'EN':'ع'}</td><td class="num">${f1(avgOf(r))}</td><td>${delBtn(r.id)}</td></tr>`).join('')}</tbody></table>`:none);
+ const rs=viewRs(),none=`<div class="empty">${rRole==='host'?t('لم يرسل أي هوست تقييمه لهذه الفعالية بعد.'):t('لا توجد ردود بعد.')}</div>`,ipc=rs.some(r=>r.role==='host');
+ put('allRs',rs.length?`<table class="rt"><thead><tr><th>${t('الاسم')}</th><th>${t('الوقت')}</th><th>${t('الجوال')}</th><th>${t('النوع')}</th><th>${t('اللغة')}</th><th>${t('متوسط')}</th>${ipc?`<th>${t('عنوان IP')}</th>`:''}<th></th></tr></thead><tbody>${rs.map(r=>`<tr><td>${openBtn(r)}</td><td>${esc(when(r))}</td><td><bdi dir="ltr">${esc(r.phone||'—')}</bdi></td><td>${roleAr(r.role)}</td><td>${r.lang==='en'?'English':'العربية'}</td><td class="num">${f1(avgOf(r))}</td>${ipc?`<td><bdi dir="ltr">${esc(r.role==='host'?r.ip||'—':'—')}</bdi></td>`:''}<td>${delBtn(r.id)}</td></tr>`).join('')}</tbody></table>`:none);
  renderOne(rs,none);renderByQ(rs,none);
 }
 function renderOne(rs,none){
  let i=rs.findIndex(r=>r.id===oneId);if(i<0){i=0;oneId=rs[0]?.id||null}
  $('onePrev').disabled=i<=0;$('oneNext').disabled=i>=rs.length-1;
- if(document.activeElement!==$('oneSel')){put('oneSel',rs.map((r,n)=>`<option value="${esc(r.id)}">${n+1} من ${rs.length} · ${esc(r.name||'—')}</option>`).join(''));$('oneSel').value=oneId||''}
+ if(document.activeElement!==$('oneSel')){put('oneSel',rs.map((r,n)=>`<option value="${esc(r.id)}">${n+1} ${t('من')} ${rs.length} · ${esc(r.name||'—')}</option>`).join(''));$('oneSel').value=oneId||''}
  const r=rs[i];if(!r){put('oneBox',none);return}
  const list=qs(r.role),known=new Set(questions.map(q=>q.id));
  const block=q=>{const v=r.answers?.[q.id],c=r.comments?.[q.id],text=q.kind==='text';
-  return `<div class="oq"><h4>${esc(qAr(q))}</h4>${text?'':v==null?'<p class="empty">لم تتم الإجابة</p>':`<div class="ten" role="img" aria-label="${v} من 10">${COLORS.map((_,n)=>`<i class="${n+1===v?'on':''}">${n+1}</i>`).join('')}</div><div class="tends"><span dir="auto">${esc(q.low||L.ar.low)}</span><span dir="auto">${esc(q.high||L.ar.high)}</span></div>`}${c?`<p class="otx" dir="auto" ${text?'':'style="margin-top:10px"'}>${esc(c)}</p>`:text?'<p class="empty">لم تتم الإجابة</p>':''}</div>`};
+  return `<div class="oq"><h4>${esc(qAr(q))}</h4>${text?'':v==null?`<p class="empty">${t('لم تتم الإجابة')}</p>`:`<div class="ten" role="img" aria-label="${v} / 10">${COLORS.map((_,n)=>`<i class="${n+1===v?'on':''}">${n+1}</i>`).join('')}</div><div class="tends"><span dir="auto">${esc(aq(q,'low')||L[alang].low)}</span><span dir="auto">${esc(aq(q,'high')||L[alang].high)}</span></div>`}${c?`<p class="otx" dir="auto" ${text?'':'style="margin-top:10px"'}>${esc(c)}</p>`:text?`<p class="empty">${t('لم تتم الإجابة')}</p>`:''}</div>`};
  const gone=[...new Set([...Object.keys(r.answers||{}),...Object.keys(r.comments||{})])].filter(k=>!known.has(k));
- put('oneBox',`<div class="ohd"><div><h3><bdi>${esc(r.name||'—')}</bdi></h3><p>${r.role==='host'?'الضيف المستضيف':'طالب / طالبة'} · <bdi dir="ltr">${esc(r.phone||'—')}</bdi></p><p>${esc(when(r))} · أجاب ${r.lang==='en'?'بالإنجليزية':'بالعربية'} · المتوسط ${f1(avgOf(r))} من 10</p></div>${delBtn(r.id)}</div>${list.map(block).join('')}${gone.map(k=>`<div class="oq"><h4>سؤال محذوف</h4><p class="otx" dir="auto">${esc([r.answers?.[k],r.comments?.[k]].filter(x=>x!=null&&x!=='').join(' — '))}</p></div>`).join('')}`);
+ put('oneBox',`<div class="ohd"><div><h3><bdi>${esc(r.name||'—')}</bdi></h3><p>${r.role==='host'?t('الضيف المستضيف'):t('طالب / طالبة')} · <bdi dir="ltr">${esc(r.phone||'—')}</bdi></p><p>${esc(when(r))} · ${r.lang==='en'?t('أجاب بالإنجليزية'):t('أجاب بالعربية')} · ${t('المتوسط')} <bdi dir="ltr">${f1(avgOf(r))} / 10</bdi></p>${r.role==='host'&&(adm.host_links||[]).some(l=>l.response_id===r.id)?`<p>${t('رابط خاص باسم')}: <bdi>${esc(adm.host_links.find(l=>l.response_id===r.id).name)}</bdi></p>`:''}${r.role==='host'?`<p>${t('عنوان IP')}: <bdi dir="ltr"><b>${esc(r.ip||t('غير مسجَّل'))}</b></bdi></p>`:''}</div>${delBtn(r.id)}</div>${list.map(block).join('')}${gone.map(k=>`<div class="oq"><h4>${t('سؤال محذوف')}</h4><p class="otx" dir="auto">${esc([r.answers?.[k],r.comments?.[k]].filter(x=>x!=null&&x!=='').join(' — '))}</p></div>`).join('')}`);
 }
 function renderByQ(rs,none){
  const list=viewQs();let i=list.findIndex(q=>q.id===qId);if(i<0){i=0;qId=list[0]?.id||null}
  $('qPrev').disabled=i<=0;$('qNext').disabled=i>=list.length-1;
- if(document.activeElement!==$('qSel')){put('qSel',list.map((q,n)=>`<option value="${esc(q.id)}">${n+1} من ${list.length} · ${roleAr(q.role)} · ${esc(q.short||qAr(q))}</option>`).join(''));$('qSel').value=qId||''}
+ if(document.activeElement!==$('qSel')){put('qSel',list.map((q,n)=>`<option value="${esc(q.id)}">${n+1} ${t('من')} ${list.length} · ${roleAr(q.role)} · ${esc(aq(q,'short')||qAr(q))}</option>`).join(''));$('qSel').value=qId||''}
  const q=list[i];if(!q){put('qBox',none);return}
  const mine=rs.filter(r=>r.role===q.role),has=mine.filter(r=>r.answers?.[q.id]!=null||r.comments?.[q.id]);
- let h=`<div class="ohd"><div><h3 style="font-size:26px">${esc(qAr(q))}</h3><p>${has.length} إجابة من ${mine.length}`;
+ let h=`<div class="ohd"><div><h3 style="font-size:26px">${esc(qAr(q))}</h3><p>${t('الإجابات')}: <bdi dir="ltr">${has.length} / ${mine.length}</bdi>`;
  if(q.kind!=='text'){const vs=mine.map(r=>r.answers?.[q.id]).filter(n=>typeof n==='number'),n=COLORS.map((_,k)=>vs.filter(v=>v===k+1).length),mx=Math.max(1,...n);
-  h+=` · المتوسط ${f1(vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null)} من 10</p></div></div><div class="hist" role="img" aria-label="توزيع التقييمات من 1 إلى 10">${n.map((c,k)=>`<div><b>${c||''}</b><u style="height:${c/mx*110}px;background:${COLORS[k]}"></u><span>${k+1}</span></div>`).join('')}</div>`}
+  h+=` · ${t('المتوسط')} <bdi dir="ltr">${f1(vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null)} / 10</bdi></p></div></div><div class="hist" role="img" aria-label="${t('توزيع التقييمات من 1 إلى 10')}">${n.map((c,k)=>`<div><b>${c||''}</b><u style="height:${c/mx*110}px;background:${COLORS[k]}"></u><span>${k+1}</span></div>`).join('')}</div>`}
  else h+='</p></div></div>';
  h+=has.length?has.map(r=>`<div class="oq" style="padding:8px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px">${openBtn(r)}${r.answers?.[q.id]!=null?`<b dir="ltr" style="flex:none">${esc(r.answers[q.id])} / 10</b>`:''}</div>${r.comments?.[q.id]?`<p class="otx" dir="auto">${esc(r.comments[q.id])}</p>`:''}</div>`).join(''):none;
  put('qBox',h);
@@ -574,20 +614,20 @@ $('qPrev').addEventListener('click',()=>stepQ(-1));$('qNext').addEventListener('
 $('pAll').addEventListener('click',async e=>{
  const o=e.target.closest('[data-open]');if(o){oneId=o.dataset.open;rView='one';renderAll();$('tabs').scrollIntoView();return}
  const b=e.target.closest('[data-del]');if(!b)return;
- if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='حذف؟';b.style.width='auto';b.style.padding='0 10px';return}
+ if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=t('حذف؟');b.style.width='auto';b.style.padding='0 10px';return}
  const a=viewRs(),i=a.findIndex(r=>r.id===b.dataset.del);
  try{await rpc('admin_delete_response',{p_pin:pin,p_id:b.dataset.del});if(oneId===b.dataset.del)oneId=(a[i+1]||a[i-1])?.id||null;await refreshAdmin();renderAdmin(true)}catch(err){b.textContent='!'}});
 
 $('evSel').addEventListener('change',async e=>{const id=e.target.value||null;$('evMsg').textContent='';
- try{await rpc('admin_set_setting',{p_pin:pin,p_key:'current_event',p_value:id});settings.current_event=id;$('evMsg').textContent=id?'تم فتح التقييم لهذه الفعالية':'تم إغلاق التقييم';renderAdmin(true)}
- catch(err){$('evMsg').textContent='تعذّر الحفظ، حاول مرة أخرى'}});
+ try{await rpc('admin_set_setting',{p_pin:pin,p_key:'current_event',p_value:id});settings.current_event=id;$('evMsg').textContent=id?t('تم فتح التقييم لهذه الفعالية'):t('تم إغلاق التقييم');renderAdmin(true)}
+ catch(err){$('evMsg').textContent=t('تعذّر الحفظ، حاول مرة أخرى')}});
 $('addEv').addEventListener('click',async()=>{
- const name=$('fName').value.trim();if(!name){$('evMsg').textContent='اكتب اسم الفعالية أولًا';return}
+ const name=$('fName').value.trim();if(!name){$('evMsg').textContent=t('اكتب اسم الفعالية أولًا');return}
  $('addEv').disabled=true;
  try{const id=await rpc('admin_add_event',{p_pin:pin,p_name:name,p_date:$('fDate').value||null,p_school:$('fSchool').value.trim(),p_cafe:$('fCafe').value.trim()});
   await rpc('admin_set_setting',{p_pin:pin,p_key:'current_event',p_value:id});
-  $('fName').value=$('fSchool').value=$('fCafe').value='';await refreshAdmin();renderAdmin(true);$('evMsg').textContent='تمت إضافة الفعالية وفتحها للتقييم'}
- catch(err){$('evMsg').textContent='تعذّر الحفظ، حاول مرة أخرى'}
+  $('fName').value=$('fSchool').value=$('fCafe').value='';await refreshAdmin();renderAdmin(true);$('evMsg').textContent=t('تمت إضافة الفعالية وفتحها للتقييم')}
+ catch(err){$('evMsg').textContent=t('تعذّر الحفظ، حاول مرة أخرى')}
  $('addEv').disabled=false;
 });
 
@@ -598,46 +638,70 @@ function renderQE(){
  for(const[r,el]of[['student','qeS'],['host','qeH']]){
   const list=d.filter(q=>q.role===r).sort((a,b)=>a.position-b.position);
   $(el).innerHTML=list.length?list.map((q,i)=>{const sc=q.kind!=='text';return `<div class="qe2" data-id="${esc(q.id)}">
-   <div class="qh"><span class="n">${i+1}</span><select data-f="kind" aria-label="نوع السؤال"><option value="scale" ${sc?'selected':''}>تقييم من 1 إلى 10</option><option value="text" ${sc?'':'selected'}>إجابة مكتوبة (اختياري)</option></select>
-    <span class="ops"><button class="ic" data-op="up" aria-label="أعلى" ${i?'':'disabled'}>↑</button><button class="ic" data-op="down" aria-label="أسفل" ${i<list.length-1?'':'disabled'}>↓</button><button class="ic del" data-op="del" aria-label="حذف">✕</button></span></div>
+   <div class="qh"><span class="n">${i+1}</span><select data-f="kind" aria-label="${t('نوع السؤال')}"><option value="scale" ${sc?'selected':''}>${t('تقييم من 1 إلى 10')}</option><option value="text" ${sc?'':'selected'}>${t('إجابة مكتوبة (اختياري)')}</option></select>
+    <span class="ops"><button class="ic" data-op="up" aria-label="${t('أعلى')}" ${i?'':'disabled'}>↑</button><button class="ic" data-op="down" aria-label="${t('أسفل')}" ${i<list.length-1?'':'disabled'}>↓</button><button class="ic del" data-op="del" aria-label="${t('حذف')}">✕</button></span></div>
    <div class="qg"><b>العربية</b><b dir="ltr">English</b>
     ${F(q,'short','عنوان قصير')}${F(q,'short_en','Short label',1)}
     ${F(q,'text','نص السؤال',0,1)}${F(q,'text_en','Question',1,1)}
     ${sc?`${F(q,'low','وصف 1 (مثل: أبدًا)')}${F(q,'low_en','Label for 1 (e.g. Not at all)',1)}${F(q,'high','وصف 10 (مثل: كثيرًا جدًا)')}${F(q,'high_en','Label for 10 (e.g. Extremely)',1)}${F(q,'comment_prompt','مربع ملاحظات تحت السؤال (اتركه فارغًا لإخفائه)')}${F(q,'comment_prompt_en','Comment box under the question (leave empty to hide)',1)}`:''}
-   </div></div>`}).join(''):'<div class="empty">لا توجد أسئلة. أضف سؤالًا واحدًا على الأقل.</div>';
+   </div></div>`}).join(''):`<div class="empty">${t('لا توجد أسئلة. أضف سؤالًا واحدًا على الأقل.')}</div>`;
  }
 }
 const qById=id=>getDraft().find(q=>q.id===id);
 function reindex(r){getDraft().filter(q=>q.role===r).sort((a,b)=>a.position-b.position).forEach((q,i)=>q.position=i)}
 $('pQ').addEventListener('input',e=>{const row=e.target.closest('.qe2');if(!row)return;const q=qById(row.dataset.id),f=e.target.dataset.f;if(!f)return;
- q[f]=e.target.value;if(f==='kind')renderQE();$('qMsg').textContent='تعديلات غير محفوظة';});
+ q[f]=e.target.value;if(f==='kind')renderQE();$('qMsg').textContent=t('تعديلات غير محفوظة');});
 $('pQ').addEventListener('click',e=>{
  const add=e.target.closest('[data-add]');
- if(add){const r=add.dataset.add,d=getDraft();d.push({id:'new-'+Math.random().toString(36).slice(2),role:r,kind:'scale',short:'',short_en:'',text:'',text_en:'',position:d.filter(q=>q.role===r).length});renderQE();$('qMsg').textContent='تعديلات غير محفوظة';const rows=$(r==='host'?'qeH':'qeS').querySelectorAll('.qe2');rows[rows.length-1]?.querySelector('textarea').focus();return}
+ if(add){const r=add.dataset.add,d=getDraft();d.push({id:'new-'+Math.random().toString(36).slice(2),role:r,kind:'scale',short:'',short_en:'',text:'',text_en:'',position:d.filter(q=>q.role===r).length});renderQE();$('qMsg').textContent=t('تعديلات غير محفوظة');const rows=$(r==='host'?'qeH':'qeS').querySelectorAll('.qe2');rows[rows.length-1]?.querySelector('textarea').focus();return}
  const b=e.target.closest('[data-op]');if(!b)return;const row=b.closest('.qe2'),q=qById(row.dataset.id),list=getDraft().filter(x=>x.role===q.role).sort((a,c)=>a.position-c.position),i=list.indexOf(q);
  if(b.dataset.op==='del'){draftQ=getDraft().filter(x=>x!==q);reindex(q.role)}
  else{const j=b.dataset.op==='up'?i-1:i+1;if(j<0||j>=list.length)return;const p=list[j].position;list[j].position=q.position;q.position=p}
- renderQE();$('qMsg').textContent='تعديلات غير محفوظة';
+ renderQE();$('qMsg').textContent=t('تعديلات غير محفوظة');
 });
 $('resetQ').addEventListener('click',()=>{draftQ=null;renderQE();$('qMsg').textContent=''});
 $('saveQ').addEventListener('click',async()=>{
  const d=getDraft();
- if(d.some(q=>!(q.text||'').trim()&&!(q.text_en||'').trim())){$('qMsg').textContent='يوجد سؤال بدون نص. اكتب النص أو احذف السؤال.';return}
- if(!d.some(q=>q.role==='student')||!d.some(q=>q.role==='host')){$('qMsg').textContent='يجب أن يبقى سؤال واحد على الأقل لكل فئة.';return}
+ if(d.some(q=>!(q.text||'').trim()&&!(q.text_en||'').trim())){$('qMsg').textContent=t('يوجد سؤال بدون نص. اكتب النص أو احذف السؤال.');return}
+ if(!d.some(q=>q.role==='student')||!d.some(q=>q.role==='host')){$('qMsg').textContent=t('يجب أن يبقى سؤال واحد على الأقل لكل فئة.');return}
  reindex('student');reindex('host');
- const t=v=>(v||'').trim();
- const payload=d.map(q=>({id:q.id.startsWith('new-')?null:q.id,role:q.role,kind:q.kind||'scale',position:q.position,short:t(q.short),short_en:t(q.short_en),text:t(q.text),text_en:t(q.text_en),low:t(q.low),high:t(q.high),low_en:t(q.low_en),high_en:t(q.high_en),comment_prompt:t(q.comment_prompt),comment_prompt_en:t(q.comment_prompt_en)}));
- $('saveQ').disabled=true;$('qMsg').textContent='جاري الحفظ…';
- try{await rpc('admin_save_questions',{p_pin:pin,p_questions:payload});draftQ=null;await refreshAdmin();renderAdmin(true);renderQE();$('qMsg').textContent='تم الحفظ. تظهر الأسئلة الجديدة لكل من يفتح الرابط الآن.'}
- catch(err){$('qMsg').textContent='تعذّر الحفظ: '+err.message}
+ const tm=v=>(v||'').trim();
+ const payload=d.map(q=>({id:q.id.startsWith('new-')?null:q.id,role:q.role,kind:q.kind||'scale',position:q.position,short:tm(q.short),short_en:tm(q.short_en),text:tm(q.text),text_en:tm(q.text_en),low:tm(q.low),high:tm(q.high),low_en:tm(q.low_en),high_en:tm(q.high_en),comment_prompt:tm(q.comment_prompt),comment_prompt_en:tm(q.comment_prompt_en)}));
+ $('saveQ').disabled=true;$('qMsg').textContent=t('جاري الحفظ…');
+ try{await rpc('admin_save_questions',{p_pin:pin,p_questions:payload});draftQ=null;await refreshAdmin();renderAdmin(true);renderQE();$('qMsg').textContent=t('تم الحفظ. تظهر الأسئلة الجديدة لكل من يفتح الرابط الآن.')}
+ catch(err){$('qMsg').textContent=t('تعذّر الحفظ: ')+err.message}
  $('saveQ').disabled=false;
+});
+
+/* ---------- one-time host links ---------- */
+const hostUrl=l=>surveyUrl()+'?host='+l.token;
+const evLinks=()=>(adm.host_links||[]).filter(l=>l.event_id===curId());
+const showTab=p=>document.querySelector(`#tabs [data-p=${p}]`).click();
+function renderHL(){
+ const e=curEv(),ls=evLinks();$('hlAdd').disabled=!e;
+ put('hlList',!e?`<div class="empty">${t('اختر فعالية أولًا')}</div>`:ls.length?ls.map(l=>{
+  const msg=`Hi ${l.name}, thank you for hosting ${e.name}! Please share your feedback here. This link is just for you and works once: ${hostUrl(l)}`;
+  return `<div class="hl"><div><p class="nmh"><bdi>${esc(l.name)}</bdi></p><p><span class="pill ${l.used_at?'ok':''}">${l.used_at?(l.response_id?t('تم الرد'):t('تم الرد ثم حُذف')):t('بانتظار الرد')}</span></p></div><div class="ops">${l.used_at?(l.response_id?`<button class="btn alt sm" data-hl="view" data-id="${esc(l.id)}">${t('عرض الرد')}</button>`:''):`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${t('واتساب')}</a><button class="btn alt sm" data-hl="copy" data-id="${esc(l.id)}">${t('نسخ الرابط')}</button><button class="btn alt sm" data-hl="qr" data-id="${esc(l.id)}">QR</button>`}<button class="ic del" data-hl="del" data-id="${esc(l.id)}" aria-label="${t('حذف الرابط')}">✕</button></div></div>`}).join(''):`<div class="empty">${t('لا توجد روابط بعد. اكتب اسم الهوست لإنشاء رابطه.')}</div>`);
+}
+$('openHosts').addEventListener('click',()=>{showTab('pHost');$('tabs').scrollIntoView()});
+$('hlForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('hlName').value.trim();if(!n){$('hlMsg').textContent=t('اكتب اسم الهوست أولًا');return}
+ $('hlAdd').disabled=true;
+ try{await rpc('admin_add_host_link',{p_pin:pin,p_event:curId(),p_name:n});$('hlName').value='';await refreshAdmin();$('hlMsg').textContent=t('تم إنشاء الرابط. أرسله للهوست على الخاص.')}
+ catch(err){$('hlMsg').textContent=t('تعذّر الحفظ، حاول مرة أخرى')}
+ $('hlAdd').disabled=false;renderHL()});
+$('hlList').addEventListener('click',async e=>{const b=e.target.closest('[data-hl]');if(!b)return;const l=evLinks().find(x=>x.id===b.dataset.id);if(!l)return;const a=b.dataset.hl;
+ if(a==='qr')openQr('host',l);
+ if(a==='view'){rRole='all';oneId=l.response_id;rView='one';renderAll();showTab('pAll');$('tabs').scrollIntoView()}
+ if(a==='copy'){try{await navigator.clipboard.writeText(hostUrl(l));$('hlMsg').textContent=t('تم نسخ الرابط')}catch(err){$('hlMsg').textContent=hostUrl(l)}}
+ if(a==='del'){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=t('حذف؟');b.style.width='auto';b.style.padding='0 10px';return}
+  try{await rpc('admin_delete_host_link',{p_pin:pin,p_id:l.id});await refreshAdmin();renderHL()}catch(err){$('hlMsg').textContent=t('تعذّر الحفظ، حاول مرة أخرى')}}
 });
 
 /* ---------- settings ---------- */
 $('sw').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;applyTheme(k);LS.set('ec_theme',k);if(pin){try{await rpc('admin_set_setting',{p_pin:pin,p_key:'theme',p_value:k})}catch(err){}}});
-$('setPin').addEventListener('click',async()=>{const n=$('newPin').value.trim();if(n.length<4){$('pinMsg').textContent='الرمز قصير جدًا';return}
- try{await rpc('admin_set_pin',{p_pin:pin,p_new:n});pin=n;SS.set('ec_pin',n);$('newPin').value='';$('pinMsg').textContent='تم تغيير الرمز. أخبر بقية الفريق بالرمز الجديد.'}
- catch(err){$('pinMsg').textContent='تعذّر الحفظ'}});
+$('setPin').addEventListener('click',async()=>{const n=$('newPin').value.trim();if(n.length<4){$('pinMsg').textContent=t('الرمز قصير جدًا');return}
+ try{await rpc('admin_set_pin',{p_pin:pin,p_new:n});pin=n;SS.set('ec_pin',n);$('newPin').value='';$('pinMsg').textContent=t('تم تغيير الرمز. أعطه فقط لمن تثق بهم.')}
+ catch(err){$('pinMsg').textContent=t('تعذّر الحفظ')}});
 
 /* ---------- QR ---------- */
 let qrRole='student';
@@ -645,52 +709,53 @@ const QRT={student:{tag:'الطلاب · Students',h:'امسح الرمز وقي
  host:{tag:'الضيف المستضيف · Guest host',h:'تقييم الضيف المستضيف',he:'Guest host: scan to share your feedback'}};
 const roleUrl=r=>surveyUrl()+'?for='+r;
 function qrCount(){return evRs().filter(x=>x.role===qrRole).length}
-document.querySelectorAll('[data-qr]').forEach(b=>b.addEventListener('click',()=>{
- qrRole=b.dataset.qr;const url=roleUrl(qrRole),e=(adm.events||[]).find(z=>z.id===curId()),T=QRT[qrRole];
- $('qr').classList.toggle('host',qrRole==='host');$('qrTag').textContent=T.tag;$('qrH').textContent=T.h;$('qrHe').textContent=T.he;
- $('qrEv').textContent=e?e.name+(e.date?' · '+e.date:''):'⚠ لم تُفتح أي فعالية للتقييم';$('qrUrl').textContent=url;$('qrCnt').textContent=qrCount();
+function openQr(r,link){
+ qrRole=r;const url=link?hostUrl(link):roleUrl(r),e=(adm.events||[]).find(z=>z.id===curId()),T=QRT[qrRole];
+ $('qr').classList.toggle('host',qrRole==='host');$('qrTag').textContent=T.tag;$('qrH').textContent=T.h;$('qrHe').textContent=T.he;if(link)$('qrTag').textContent=T.tag+' · '+link.name;$('qrCnt').parentElement.hidden=!!link;
+ $('qrEv').textContent=e?e.name+(e.date?' · '+e.date:''):t('⚠ لم تُفتح أي فعالية للتقييم');$('qrUrl').textContent=url;$('qrCnt').textContent=qrCount();
  if(window.qrcode){const q=qrcode(0,'M');q.addData(url);q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}
- else $('qrBox').textContent='تعذّر تحميل مولّد QR';
+ else $('qrBox').textContent=t('تعذّر تحميل مولّد QR');
  show('qr');
-}));
+}
+document.querySelector('[data-qr=student]').addEventListener('click',()=>openQr('student'));
 $('qrBack').addEventListener('click',()=>show('admin'));
 
 /* ---------- exports ---------- */
 function curEv(){return(adm.events||[]).find(z=>z.id===curId())}
 $('csv').addEventListener('click',()=>{
- const e=curEv();if(!e){$('pdfMsg').textContent='اختر فعالية أولًا';return}
+ const e=curEv();if(!e){$('pdfMsg').textContent=t('اختر فعالية أولًا');return}
  const cols=[...qs('student'),...qs('host')];const cell=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
- const head=['time','role','language','name','mobile',...cols.map(q=>(q.role==='host'?'[host] ':'[student] ')+(q.short_en||q.short||q.text))];
- const lines=evRs().map(r=>[new Date(r.created_at).toLocaleString(),r.role,r.lang||'',r.name,r.phone||'',...cols.map(q=>{const v=r.answers?.[q.id],c=r.comments?.[q.id];return [v,c].filter(x=>x!=null&&x!=='').join(' — ')})].map(cell).join(','));
+ const head=['time','role','language','name','mobile','ip',...cols.map(q=>(q.role==='host'?'[host] ':'[student] ')+(q.short_en||q.short||q.text))];
+ const lines=evRs().map(r=>[new Date(r.created_at).toLocaleString(),r.role,r.lang||'',r.name,r.phone||'',r.ip||'',...cols.map(q=>{const v=r.answers?.[q.id],c=r.comments?.[q.id];return [v,c].filter(x=>x!=null&&x!=='').join(' — ')})].map(cell).join(','));
  const blob=new Blob(['﻿'+[head.map(cell).join(','),...lines].join('\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='English Cafe '+(e.date||today())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 });
 $('pdf').addEventListener('click',async()=>{
  const m=$('pdfMsg'),e=curEv();
- if(!e){m.textContent='اختر فعالية أولًا';return}
- if(!window.html2canvas||!window.jspdf){m.textContent='أدوات التصدير لم تُحمَّل، تحقق من الاتصال';return}
- m.textContent='جاري تجهيز الملف...';
+ if(!e){m.textContent=t('اختر فعالية أولًا');return}
+ if(!window.html2canvas||!window.jspdf){m.textContent=t('أدوات التصدير لم تُحمَّل، تحقق من الاتصال');return}
+ m.textContent=t('جاري تجهيز الملف...');
  const x=stats(),logo=new URL('logo.png',location.href).href;
- const row=q=>`<tr><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;font-weight:700">${esc(q.s)}</td><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;width:55%"><div style="height:14px;background:#eef2ef;border-radius:7px"><div style="height:14px;border-radius:7px;width:${q.v==null?0:q.v*10}%;background:${colorFor(q.v)}"></div></div></td><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;font-weight:800;text-align:left">${f1(q.v)} / 10</td></tr>`;
- const tbl=(t,a,c)=>`<div style="margin-top:18px"><div style="background:${c};color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">${t}</div><table style="width:100%;border-collapse:collapse;border:1px solid #e4e9e6;font-size:15px">${a.map(row).join('')}</table></div>`;
- $('sheet').innerHTML=`<div style="padding:40px 48px 30px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;color:#0A5C36;font-size:15px">جمعية أصدقاء السعودية · إنجليش كافيه</div><div style="font-family:Zain;font-weight:900;font-size:40px;line-height:1.2">نتائج قياس الأثر</div></div><img src="${logo}" style="width:80px"></div>
+ const row=q=>`<tr><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;font-weight:700">${esc(q.s)}</td><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;width:55%"><div style="height:14px;background:#eef2ef;border-radius:7px"><div style="height:14px;border-radius:7px;width:${q.v==null?0:q.v*10}%;background:${colorFor(q.v)}"></div></div></td><td style="padding:9px 12px;border-bottom:1px solid #e4e9e6;font-weight:800;text-align:end"><bdi dir="ltr">${f1(q.v)} / 10</bdi></td></tr>`;
+ const tbl=(ttl,a,c)=>`<div style="margin-top:18px"><div style="background:${c};color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">${ttl}</div><table style="width:100%;border-collapse:collapse;border:1px solid #e4e9e6;font-size:15px">${a.map(row).join('')}</table></div>`;
+ $('sheet').style.direction=alang==='en'?'ltr':'rtl';$('sheet').innerHTML=`<div style="padding:40px 48px 30px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;color:#0A5C36;font-size:15px">${t('جمعية أصدقاء السعودية · إنجليش كافيه')}</div><div style="font-family:Zain;font-weight:900;font-size:40px;line-height:1.2">${t('نتائج قياس الأثر')}</div></div><img src="${logo}" style="width:80px"></div>
   <div style="height:5px;width:130px;margin:8px 0 18px;background:linear-gradient(90deg,#2A9FD6 0 25%,#00974B 25% 50%,#E39A12 50% 75%,#EE7F1A 75%);border-radius:3px"></div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:14px">${[['الفعالية',e.name],['التاريخ',e.date||'—'],['المدرسة',e.school||'—'],['المقهى',e.cafe||'—']].map(([a,b])=>`<div style="background:#f4f8f6;border-radius:8px;padding:8px 12px"><div style="color:#6b726d;font-size:12px">${a}</div><div style="font-weight:800">${esc(b)}</div></div>`).join('')}</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">${[[x.st.length,'تقييم طالب'],[x.hs.length,'تقييم هوست'],[x.cm.length,'ملاحظة مكتوبة']].map(([a,b])=>`<div style="border:1px solid #e4e9e6;border-radius:8px;padding:8px 12px"><span style="font-family:Zain;font-weight:900;font-size:30px;color:#00974B">${a}</span> <span style="color:#6b726d">${b}</span></div>`).join('')}</div>
-  ${tbl('أسئلة الطلاب · المتوسط من 10',x.S,'#00974B')}
-  ${tbl('أسئلة الهوستات · المتوسط من 10',x.H,'#EE7F1A')}
-  <div style="margin-top:18px"><div style="background:#2A9FD6;color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">الملاحظات والاقتراحات</div><div style="border:1px solid #e4e9e6;padding:8px 12px;font-size:14px">${x.cm.length?x.cm.map(c=>`<div style="padding:6px 0;border-bottom:1px solid #eef2ef;${c.role==='host'?'direction:ltr;text-align:left':''}"><b>${esc(c.n||'—')}:</b> ${esc(c.t)}</div>`).join(''):'لا توجد ملاحظات.'}</div></div>
-  <div style="margin-top:18px"><div style="background:#0A5C36;color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">المشاركون في التقييم</div><div style="border:1px solid #e4e9e6;padding:8px 12px;font-size:14px;line-height:1.8"><b>الطلاب:</b> ${x.st.map(r=>esc(r.name)).join('، ')||'—'}<br><b>الهوستات:</b> ${x.hs.map(r=>esc(r.name)).join('، ')||'—'}</div></div>
-  <div style="margin-top:20px;font-size:12px;color:#6b726d">صدر في ${today()} · جمعية أصدقاء السعودية</div></div>`;
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:14px">${[[t('الفعالية'),e.name],[t('التاريخ'),e.date||'—'],[t('المدرسة'),e.school||'—'],[t('المقهى'),e.cafe||'—']].map(([a,b])=>`<div style="background:#f4f8f6;border-radius:8px;padding:8px 12px"><div style="color:#6b726d;font-size:12px">${a}</div><div style="font-weight:800">${esc(b)}</div></div>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">${[[x.st.length,t('تقييم طالب')],[x.hs.length,t('تقييم هوست')],[x.cm.length,t('ملاحظة مكتوبة')]].map(([a,b])=>`<div style="border:1px solid #e4e9e6;border-radius:8px;padding:8px 12px"><span style="font-family:Zain;font-weight:900;font-size:30px;color:#00974B">${a}</span> <span style="color:#6b726d">${b}</span></div>`).join('')}</div>
+  ${tbl(t('أسئلة الطلاب · المتوسط من 10'),x.S,'#00974B')}
+  ${tbl(t('أسئلة الهوستات · المتوسط من 10'),x.H,'#EE7F1A')}
+  <div style="margin-top:18px"><div style="background:#2A9FD6;color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">${t('الملاحظات والاقتراحات')}</div><div style="border:1px solid #e4e9e6;padding:8px 12px;font-size:14px">${x.cm.length?x.cm.map(c=>`<div style="padding:6px 0;border-bottom:1px solid #eef2ef" dir="auto"><b>${esc(c.n||'—')}:</b> ${esc(c.t)}</div>`).join(''):t('لا توجد ملاحظات.')}</div></div>
+  <div style="margin-top:18px"><div style="background:#0A5C36;color:#fff;font-weight:800;padding:8px 14px;border-radius:8px 8px 0 0">${t('المشاركون في التقييم')}</div><div style="border:1px solid #e4e9e6;padding:8px 12px;font-size:14px;line-height:1.8"><b>${t('الطلاب')}:</b> ${x.st.map(r=>esc(r.name)).join(alang==='en'?', ':'، ')||'—'}<br><b>${t('الهوستات')}:</b> ${x.hs.map(r=>esc(r.name)).join(alang==='en'?', ':'، ')||'—'}</div></div>
+  <div style="margin-top:20px;font-size:12px;color:#6b726d">${t('صدر في ')}${today()}${t(' · جمعية أصدقاء السعودية')}</div></div>`;
  try{
   await document.fonts.ready;
   const cv=await html2canvas($('sheet'),{scale:2,backgroundColor:'#ffffff'});
   const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
   const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),per=Math.floor(cv.width*H/W);
   for(let y=0,i=0;y<cv.height;y+=per,i++){const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(per,cv.height-y);c.getContext('2d').drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,c.height*W/cv.width)}
-  pdf.save('English Cafe Results '+(e.date||today())+'.pdf');m.textContent='تم تنزيل الملف';
- }catch(err){m.textContent='لم يكتمل التصدير: '+(err&&err.message||'حاول مرة أخرى')}
+  pdf.save('English Cafe Results '+(e.date||today())+'.pdf');m.textContent=t('تم تنزيل الملف');
+ }catch(err){m.textContent=t('لم يكتمل التصدير: ')+(err&&err.message||t('حاول مرة أخرى'))}
 });
 
 loadPublic();
