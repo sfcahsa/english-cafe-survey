@@ -437,7 +437,7 @@ async function makeCertCanvas(kind,d){
   ?'has successfully attended the English Café — Discover World Cultures Programme with Saudi Friendship Organization, featuring the cultures of '+d.countries+', held on '+d.date+'.'
   :'In recognition of '+(d.pronoun||'their')+' invaluable contribution to the English Café initiative, sharing the rich culture and traditions of '+d.country+', on '+d.date+'.';
  x.fillStyle='#3b3f3c';x.font='400 '+Math.round(W*0.0235)+'px Lato,Arial,sans-serif';
- const lh=W*0.036;let y=H*0.60;for(const ln of wrapLines(x,body,W*0.62)){x.fillText(ln,cx,y);y+=lh}
+ const lh=W*0.032;let y=H*0.605;for(const ln of wrapLines(x,body,W*0.76)){x.fillText(ln,cx,y);y+=lh}
  return c;
 }
 function certPdf(canvas,fname){const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight();pdf.addImage(canvas.toDataURL('image/jpeg',0.93),'JPEG',0,0,W,H);pdf.save(fname)}
